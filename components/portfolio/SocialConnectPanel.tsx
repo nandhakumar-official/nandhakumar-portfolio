@@ -5,7 +5,7 @@ import { useState } from "react";
 export const CONTACT_INFO = {
   email: "nandhakumarchinnasami@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/nandhakumar-chinnasami/",
-  githubUrl: "https://nandhakumar-official.github.io/nkdev/",
+  githubUrl: "https://github.com/nandhakumar-official",
   whatsappUrl:
     "https://wa.me/916380229619?text=Hi%20Nandha%2C%20I%20visited%20your%20portfolio%20and%20would%20love%20to%20connect.",
 } as const;
@@ -45,12 +45,16 @@ function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-function GitHubGlobeIcon({ className = "h-4 w-4" }: { className?: string }) {
+function GitHubIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M3.5 9.5h17M3.5 14.5h17" stroke="currentColor" strokeWidth="1.3" />
-      <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" strokeWidth="1.3" />
+      <path
+        d="M9 19c-4.5 1.4-4.5-2.3-6.2-2.8m12.4 5.6v-3.5a3 3 0 0 0-.9-2.4c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13 13 0 0 0-7 0C5.6 1.6 4.4 2 4.4 2a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 2.9 9.2c0 5.2 3.2 6.4 6.2 6.7a3 3 0 0 0-.9 2.3v3.6"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -142,7 +146,7 @@ export default function SocialConnectPanel() {
         </button>
       </div>
 
-      {/* Social Links Grid (LinkedIn + GitHub Pages) */}
+      {/* Social Links Grid (LinkedIn + GitHub) */}
       <div className="grid grid-cols-2 gap-3 max-[560px]:grid-cols-1">
         <a
           href={CONTACT_INFO.linkedinUrl}
@@ -176,7 +180,7 @@ export default function SocialConnectPanel() {
         >
           <div className="flex items-center justify-between">
             <span className="grid h-8 w-8 place-items-center rounded-full border border-white/20 text-[var(--white)] transition-colors group-hover:border-[var(--acid)] group-hover:text-[var(--acid)]">
-              <GitHubGlobeIcon className="h-4 w-4" />
+              <GitHubIcon className="h-4 w-4" />
             </span>
             <span className="font-[family-name:var(--mono)] text-[10px] text-[var(--acid)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               ↗
@@ -184,10 +188,10 @@ export default function SocialConnectPanel() {
           </div>
           <div>
             <span className="block font-[family-name:var(--mono)] text-[8.5px] uppercase tracking-[0.1em] text-[#8b8882]">
-              Developer Archive
+              GitHub
             </span>
             <strong className="mt-1 block truncate font-[family-name:var(--display)] text-[14px] font-medium text-[var(--white)]">
-              nkdev · GitHub Pages
+              nandhakumar-official
             </strong>
           </div>
         </a>

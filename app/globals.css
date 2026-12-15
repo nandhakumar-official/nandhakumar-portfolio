@@ -200,7 +200,7 @@
 
 /* Marquee continuous loop */
 .marquee-track {
-  animation: marquee 24s linear infinite;
+  animation: marquee 34s linear infinite;
 }
 @keyframes marquee {
   to {

@@ -122,24 +122,20 @@ export default function ServicesSection({
                     {service.category}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border transition-all duration-250 hover:border-[var(--acid)] hover:bg-[var(--acid)] ${
-                    isOpen
-                      ? "border-[var(--acid)] bg-[var(--acid)] text-[var(--white)]"
-                      : "border-white/35 bg-transparent text-[var(--white)]"
-                  }`}
-                  onClick={() => toggle(service.number)}
-                  aria-expanded={isOpen}
-                  aria-controls={`capability-panel-${service.number}`}
-                  aria-label={`${isOpen ? "Collapse" : "Expand"} ${service.category} details`}
+                <a
+                  href={service.primaryRedirect.anchor}
+                  onClick={(e) => {
+                    if (onOpenProjectByAnchor) {
+                      e.preventDefault();
+                      onOpenProjectByAnchor(service.primaryRedirect.anchor);
+                    }
+                  }}
+                  title={service.primaryRedirect.label}
+                  aria-label={service.primaryRedirect.label}
+                  className="group/arrow grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/35 bg-transparent text-[var(--white)] transition-all duration-250 hover:-translate-y-0.5 hover:border-[var(--acid)] hover:bg-[var(--acid)]"
                 >
-                  <ArrowIcon
-                    className={`w-[18px] transition-transform duration-250 ${
-                      isOpen ? "rotate-90" : "-rotate-45"
-                    }`}
-                  />
-                </button>
+                  <ArrowIcon className="w-[18px] -rotate-45 transition-transform duration-250 group-hover/arrow:translate-x-[1px] group-hover/arrow:-translate-y-[1px]" />
+                </a>
               </div>
 
               <SparkIcon className="mb-6 w-10 text-[var(--white)] sm:mb-7 sm:w-11" />
@@ -167,9 +163,20 @@ export default function ServicesSection({
 
               <CapabilitySchematic id={service.schematicId} />
 
-              <span className="mt-5 font-[family-name:var(--mono)] text-[8.5px] uppercase tracking-[0.08em] text-[var(--acid)]">
-                {service.tags}
-              </span>
+              <div className="mt-5 flex items-center justify-between gap-3">
+                <span className="font-[family-name:var(--mono)] text-[8.5px] uppercase tracking-[0.08em] text-[var(--acid)]">
+                  {service.tags}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => toggle(service.number)}
+                  aria-expanded={isOpen}
+                  aria-controls={`capability-panel-${service.number}`}
+                  className="shrink-0 font-[family-name:var(--mono)] text-[8.5px] uppercase tracking-[0.08em] text-[#aaa6a0] transition-colors hover:text-[var(--white)]"
+                >
+                  {isOpen ? "Hide note −" : "Architecture +"}
+                </button>
+              </div>
 
               <AnimatePresence initial={false}>
                 {isOpen && (

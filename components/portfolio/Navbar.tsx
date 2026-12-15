@@ -26,27 +26,34 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
     if (!headerRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    if (!ready) {
+      gsap.set(headerRef.current, { y: -20, opacity: 0 });
+      gsap.set(".nav-land-item", { y: -10, opacity: 0 });
+      return;
+    }
+
+    if (landedRef.current) return;
+
     const ctx = gsap.context(() => {
-      if (!ready) {
-        gsap.set(headerRef.current, { y: -20, opacity: 0 });
-        gsap.set(".nav-land-item", { y: -10, opacity: 0 });
-        return;
-      }
-
-      if (landedRef.current) return;
-      landedRef.current = true;
-
       const tl = gsap.timeline({
-        delay: 0.16,
+        delay: 0.14,
         defaults: { ease: "power3.out" },
+        onComplete: () => {
+          landedRef.current = true;
+        },
       });
-      tl.to(headerRef.current, {
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        clearProps: "transform,opacity",
-      }).to(
+      tl.fromTo(
+        headerRef.current,
+        { y: -20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          clearProps: "transform,opacity",
+        }
+      ).fromTo(
         ".nav-land-item",
+        { y: -10, opacity: 0 },
         {
           y: 0,
           opacity: 1,

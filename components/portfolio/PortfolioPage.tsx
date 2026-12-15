@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROJECTS } from "@/data/portfolio";
+import { HERO_MARQUEE_ITEMS, PROJECTS } from "@/data/portfolio";
 import AboutSection from "./AboutSection";
 import ContactForm from "./ContactForm";
 import EngineeringLabSection from "./EngineeringLabSection";
@@ -79,39 +79,46 @@ export default function PortfolioPage({ ready = true }: { ready?: boolean }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!pageRef.current) return;
 
+    if (!ready) {
+      gsap.set(".hero-kicker", { y: 20, opacity: 0 });
+      gsap.set(".hero-line > span", { yPercent: 110 });
+      gsap.set(".hero-bottom > *", { y: 24, opacity: 0 });
+      gsap.set(".hero-orbital-background", { scale: 0.9, opacity: 0 });
+      return;
+    }
+
+    if (heroRevealedRef.current) return;
+
     const ctx = gsap.context(() => {
-      if (!ready) {
-        gsap.set(".hero-kicker", { y: 20, opacity: 0 });
-        gsap.set(".hero-line > span", { yPercent: 110 });
-        gsap.set(".hero-bottom > *", { y: 24, opacity: 0 });
-        gsap.set(".hero-orbital-background", { scale: 0.9, opacity: 0 });
-        return;
-      }
-
-      if (heroRevealedRef.current) return;
-      heroRevealedRef.current = true;
-
       const intro = gsap.timeline({
-        delay: 0.18,
+        delay: 0.12,
         defaults: { ease: "power4.out" },
         onComplete: () => {
+          heroRevealedRef.current = true;
           ScrollTrigger.refresh();
         },
       });
       intro
-        .to(".hero-kicker", { y: 0, opacity: 1, duration: 0.7 })
-        .to(
+        .fromTo(
+          ".hero-kicker",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7 }
+        )
+        .fromTo(
           ".hero-line > span",
+          { yPercent: 110 },
           { yPercent: 0, duration: 1.05, stagger: 0.08 },
           "-=0.45"
         )
-        .to(
+        .fromTo(
           ".hero-bottom > *",
+          { y: 24, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.75, stagger: 0.08 },
           "-=0.65"
         )
-        .to(
+        .fromTo(
           ".hero-orbital-background",
+          { scale: 0.9, opacity: 0 },
           { scale: 1, opacity: 1, duration: 1.0 },
           "-=0.95"
         );
@@ -250,29 +257,17 @@ export default function PortfolioPage({ ready = true }: { ready?: boolean }) {
           aria-label="Technology stack"
         >
           <div className="marquee-track flex w-max items-center gap-[35px] font-[family-name:var(--mono)] text-[12px] tracking-[0.08em]">
-            {[
-              "REACT.JS",
-              "TYPESCRIPT",
-              "NODE.JS",
-              "EXPRESS",
-              "MONGODB",
-              "STRIPE",
-              "HIPAA COMPLIANCE",
-              "CI/CD",
-              "REACT.JS",
-              "TYPESCRIPT",
-              "NODE.JS",
-              "EXPRESS",
-              "MONGODB",
-              "STRIPE",
-              "HIPAA COMPLIANCE",
-              "CI/CD",
-            ].map((item, index) => (
-              <span key={`${item}-${index}`} className="flex items-center gap-[35px]">
-                {item}
-                <i className="h-1.5 w-1.5 flex-none rounded-full bg-[var(--acid)]" />
-              </span>
-            ))}
+            {[...HERO_MARQUEE_ITEMS, ...HERO_MARQUEE_ITEMS].map(
+              (item, index) => (
+                <span
+                  key={`${item}-${index}`}
+                  className="flex items-center gap-[35px] whitespace-nowrap"
+                >
+                  {item}
+                  <i className="h-1.5 w-1.5 flex-none rounded-full bg-[var(--acid)]" />
+                </span>
+              )
+            )}
           </div>
         </div>
       </div>

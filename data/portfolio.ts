@@ -63,9 +63,30 @@ export type CapabilityItem = {
   points: string[];
   tags: string;
   architectureNote: string;
+  primaryRedirect: { label: string; anchor: string };
   relatedProjects: { title: string; anchor: string }[];
   schematicId: "frontend" | "backend" | "product";
 };
+
+export const HERO_MARQUEE_ITEMS = [
+  "REACT.JS",
+  "TYPESCRIPT",
+  "NEXT.JS",
+  "TAILWIND CSS",
+  "SHADCN/UI",
+  "I18N",
+  "NODE.JS",
+  "EXPRESS.JS",
+  "MONGODB",
+  "POSTGRESQL",
+  "STRIPE",
+  "AWS",
+  "FIGMA",
+  "GIT",
+  "GITHUB ACTIONS",
+  "HIPAA COMPLIANCE",
+  "CI/CD",
+] as const;
 
 export const CAPABILITIES: CapabilityItem[] = [
   {
@@ -83,6 +104,10 @@ export const CAPABILITIES: CapabilityItem[] = [
     tags: "React · TypeScript · UI Engineering",
     architectureNote:
       "Focused on predictable component state, strict TypeScript interfaces, and zero-jank interactions across desktop and mobile viewports.",
+    primaryRedirect: {
+      label: "View Frontend case study",
+      anchor: "#project-patient-intake",
+    },
     relatedProjects: [
       { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
       { title: "Nigazh Photography", anchor: "#project-nigazh" },
@@ -104,6 +129,10 @@ export const CAPABILITIES: CapabilityItem[] = [
     tags: "Node.js · Express · MongoDB",
     architectureNote:
       "Built around explicit request validation, clean route-controller-service separation, and reliable database access patterns.",
+    primaryRedirect: {
+      label: "View Backend case study",
+      anchor: "#project-acting-driver",
+    },
     relatedProjects: [
       { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
       { title: "Acting Driver", anchor: "#project-acting-driver" },
@@ -125,6 +154,10 @@ export const CAPABILITIES: CapabilityItem[] = [
     tags: "Stripe · OCR · CI/CD",
     architectureNote:
       "Connecting external services safely with idempotent webhooks, clear fallback states, and practical automation that removes manual work.",
+    primaryRedirect: {
+      label: "View Product Engineering case study",
+      anchor: "#project-url-shield",
+    },
     relatedProjects: [
       { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
       { title: "URL Shield", anchor: "#project-url-shield" },
@@ -168,7 +201,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     slug: "patient-intake",
     number: "01",
     status: "LIVE",
-    type: "Healthcare SaaS / Full-stack",
+    type: "Healthcare SaaS / Frontend",
     title: "Patient Intake & Prepayment",
     summary:
       "Making the patient journey simpler. A connected healthcare workflow bringing patient intake, appointments and prepayments into one streamlined experience, with Stripe payments, OCR document capture and multilingual support.",
