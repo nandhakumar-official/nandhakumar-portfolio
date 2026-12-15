@@ -24,9 +24,9 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nandha — Full Stack Developer",
+  title: "Nandhakumar — Full Stack Developer",
   description:
-    "Nandhakumar Chinnasami is a MERN full stack developer building thoughtful digital products and production healthcare SaaS experiences.",
+    "Nandhakumar Chinnasami is a full stack developer building thoughtful digital products and production healthcare SaaS experiences.",
 };
 
 export default function RootLayout({
