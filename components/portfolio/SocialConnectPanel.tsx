@@ -85,13 +85,13 @@ export default function SocialConnectPanel() {
         </span>
         <span className="inline-flex items-center gap-2 font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.08em] text-[#aaa6a0]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
-          Open to work · 3 yrs exp
+          Quick channels
         </span>
       </div>
 
       <p className="m-0 text-[13px] leading-[1.7] text-[#aaa6a0]">
-        Available for full-time roles &amp; select freelance projects. Connect
-        directly on WhatsApp, email, or social channels below.
+        Prefer a direct channel? Reach me on WhatsApp, copy my email, or
+        explore my profiles below.
       </p>
 
       {/* Featured WhatsApp Redirect Card */}

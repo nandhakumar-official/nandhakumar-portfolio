@@ -14,7 +14,13 @@ const navItems = [
   ["CONTACT", "#contact"],
 ] as const;
 
-export default function Navbar({ ready = true }: { ready?: boolean }) {
+export default function Navbar({
+  ready = true,
+  skipIntro = false,
+}: {
+  ready?: boolean;
+  skipIntro?: boolean;
+}) {
   const headerRef = useRef<HTMLElement>(null);
   const landedRef = useRef(false);
   const [scrolled, setScrolled] = useState(false);
@@ -23,16 +29,31 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
 
   // Synchronized smooth landing when loader completes
   useEffect(() => {
-    if (!headerRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const header = headerRef.current;
+    if (!header) return;
 
-    if (!ready) {
-      gsap.set(headerRef.current, { y: -20, opacity: 0 });
-      gsap.set(".nav-land-item", { y: -10, opacity: 0 });
+    const clearLandingStyles = () => {
+      gsap.set(header, { clearProps: "transform,opacity" });
+      gsap.set(".nav-land-item", { clearProps: "transform,opacity" });
+    };
+
+    if (
+      skipIntro ||
+      landedRef.current ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      clearLandingStyles();
       return;
     }
 
-    if (landedRef.current) return;
+    if (!ready) {
+      const ctx = gsap.context(() => {
+        gsap.set(header, { y: -20, opacity: 0 });
+        gsap.set(".nav-land-item", { y: -10, opacity: 0 });
+      }, headerRef);
+
+      return () => ctx.revert();
+    }
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -43,7 +64,7 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
         },
       });
       tl.fromTo(
-        headerRef.current,
+        header,
         { y: -20, opacity: 0 },
         {
           y: 0,
@@ -65,8 +86,13 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
       );
     }, headerRef);
 
-    return () => ctx.revert();
-  }, [ready]);
+    return () => {
+      ctx.revert();
+      if (landedRef.current) {
+        clearLandingStyles();
+      }
+    };
+  }, [ready, skipIntro]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);

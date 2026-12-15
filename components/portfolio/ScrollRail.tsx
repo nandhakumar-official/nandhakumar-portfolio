@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const DARK_SECTIONS = ["services", "lab", "contact"] as const;
+const DARK_SECTIONS = ["services", "lab", "contact", "education"] as const;
 
 export default function ScrollRail() {
   const [visible, setVisible] = useState(false);

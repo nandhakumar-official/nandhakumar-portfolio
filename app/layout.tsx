@@ -37,6 +37,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${manrope.variable} ${dmMono.variable}`}
     >
       <body>{children}</body>

@@ -45,9 +45,12 @@ export default function ScrambleText({
   useEffect(() => {
     const el = visualRef.current;
     return () => {
-      if (el) gsap.killTweensOf(el);
+      if (el) {
+        gsap.killTweensOf(el);
+        el.textContent = text;
+      }
     };
-  }, []);
+  }, [text]);
 
   const run = () => {
     const el = visualRef.current;

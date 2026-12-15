@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { PHILOSOPHY_STAGES } from "@/data/portfolio";
-import { CodeIcon } from "./Icons";
+import DotMatrixAvatar from "./DotMatrixAvatar";
+import { ArrowIcon, CodeIcon } from "./Icons";
 import SectionLabel from "./SectionLabel";
 
 const NODE_POSITIONS = [
@@ -247,6 +249,38 @@ export default function AboutSection() {
           Nandha College of Technology, Erode · Anna University · 2016–2020
         </span>
       </p>
+
+      {/* Dot-Matrix Avatar + Deep-Dive /about Link */}
+      <Link
+        href="/about"
+        data-reveal
+        className="group mt-10 flex flex-wrap items-center justify-between gap-6 border border-[var(--line)] bg-[var(--soft)]/55 p-5 transition-colors duration-300 hover:border-[var(--ink)] hover:bg-[var(--soft)] sm:p-7"
+      >
+        <div className="flex min-w-0 items-center gap-5 max-[560px]:items-start max-[560px]:gap-4">
+          <DotMatrixAvatar
+            size="sm"
+            className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5"
+          />
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-2 font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.12em] text-[var(--acid)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--acid)]" />
+              Curious about me?
+            </span>
+            <h3 className="mb-0 mt-1.5 font-[family-name:var(--display)] text-[clamp(22px,2.5vw,32px)] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--ink)]">
+              Know more about my journey, work &amp; education
+            </h3>
+            <p className="mb-0 mt-1.5 max-w-[560px] text-[13px] leading-[1.6] text-[var(--muted)]">
+              From production healthcare SaaS to where my engineering journey
+              started — step inside for the complete timeline and background.
+            </p>
+          </div>
+        </div>
+
+        <span className="inline-flex items-center gap-3 self-center rounded-full border border-[var(--ink)] px-5 py-3 font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors duration-250 group-hover:border-[var(--acid)] group-hover:bg-[var(--acid)] group-hover:text-[var(--white)] max-[560px]:w-full max-[560px]:justify-between">
+          Explore full story
+          <ArrowIcon className="w-[18px] -rotate-45 transition-transform duration-250 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
+        </span>
+      </Link>
     </section>
   );
 }

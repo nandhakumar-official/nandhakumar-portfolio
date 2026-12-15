@@ -56,7 +56,13 @@ function PillButton({
   );
 }
 
-export default function PortfolioPage({ ready = true }: { ready?: boolean }) {
+export default function PortfolioPage({
+  ready = true,
+  skipIntro = false,
+}: {
+  ready?: boolean;
+  skipIntro?: boolean;
+}) {
   const pageRef = useRef<HTMLElement>(null);
   const heroRevealedRef = useRef(false);
   const [selectedProjectSlug, setSelectedProjectSlug] = useState<string | null>(
@@ -76,18 +82,39 @@ export default function PortfolioPage({ ready = true }: { ready?: boolean }) {
 
   // Hero entrance synchronized with CinematicLoader reveal
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!pageRef.current) return;
 
-    if (!ready) {
-      gsap.set(".hero-kicker", { y: 20, opacity: 0 });
-      gsap.set(".hero-line > span", { yPercent: 110 });
-      gsap.set(".hero-bottom > *", { y: 24, opacity: 0 });
-      gsap.set(".hero-orbital-background", { scale: 0.9, opacity: 0 });
+    const heroTargets = [
+      ".hero-kicker",
+      ".hero-line > span",
+      ".hero-bottom > *",
+      ".hero-orbital-background",
+    ];
+
+    const clearHeroStyles = () => {
+      gsap.set(heroTargets, { clearProps: "transform,opacity" });
+    };
+
+    if (
+      skipIntro ||
+      heroRevealedRef.current ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      clearHeroStyles();
+      ScrollTrigger.refresh();
       return;
     }
 
-    if (heroRevealedRef.current) return;
+    if (!ready) {
+      const ctx = gsap.context(() => {
+        gsap.set(".hero-kicker", { y: 20, opacity: 0 });
+        gsap.set(".hero-line > span", { yPercent: 110 });
+        gsap.set(".hero-bottom > *", { y: 24, opacity: 0 });
+        gsap.set(".hero-orbital-background", { scale: 0.9, opacity: 0 });
+      }, pageRef);
+
+      return () => ctx.revert();
+    }
 
     const ctx = gsap.context(() => {
       const intro = gsap.timeline({
@@ -102,30 +129,41 @@ export default function PortfolioPage({ ready = true }: { ready?: boolean }) {
         .fromTo(
           ".hero-kicker",
           { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7 }
+          { y: 0, opacity: 1, duration: 0.7, clearProps: "transform,opacity" }
         )
         .fromTo(
           ".hero-line > span",
           { yPercent: 110 },
-          { yPercent: 0, duration: 1.05, stagger: 0.08 },
+          { yPercent: 0, duration: 1.05, stagger: 0.08, clearProps: "transform" },
           "-=0.45"
         )
         .fromTo(
           ".hero-bottom > *",
           { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.75, stagger: 0.08 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.08,
+            clearProps: "transform,opacity",
+          },
           "-=0.65"
         )
         .fromTo(
           ".hero-orbital-background",
           { scale: 0.9, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 1.0 },
+          { scale: 1, opacity: 1, duration: 1.0, clearProps: "transform,opacity" },
           "-=0.95"
         );
     }, pageRef);
 
-    return () => ctx.revert();
-  }, [ready]);
+    return () => {
+      ctx.revert();
+      if (heroRevealedRef.current) {
+        clearHeroStyles();
+      }
+    };
+  }, [ready, skipIntro]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

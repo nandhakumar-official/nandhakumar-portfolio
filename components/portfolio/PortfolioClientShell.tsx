@@ -6,15 +6,20 @@ import CustomCursor from "./CustomCursor";
 import Navbar from "./Navbar";
 import PortfolioPage from "./PortfolioPage";
 
+let hasPlayedLoader = false;
+
 export default function PortfolioClientShell() {
-  const [heroReady, setHeroReady] = useState(false);
-  const [loaderMounted, setLoaderMounted] = useState(true);
+  const [skipIntro] = useState(() => hasPlayedLoader);
+  const [heroReady, setHeroReady] = useState(() => hasPlayedLoader);
+  const [loaderMounted, setLoaderMounted] = useState(() => !hasPlayedLoader);
 
   const handleRevealStart = useCallback(() => {
+    hasPlayedLoader = true;
     setHeroReady(true);
   }, []);
 
   const handleComplete = useCallback(() => {
+    hasPlayedLoader = true;
     setLoaderMounted(false);
   }, []);
 
@@ -27,8 +32,8 @@ export default function PortfolioClientShell() {
         />
       )}
       <CustomCursor />
-      <Navbar ready={heroReady} />
-      <PortfolioPage ready={heroReady} />
+      <Navbar ready={heroReady} skipIntro={skipIntro} />
+      <PortfolioPage ready={heroReady} skipIntro={skipIntro} />
     </>
   );
 }
