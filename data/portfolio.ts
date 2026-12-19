@@ -23,8 +23,8 @@ export const PHILOSOPHY_STAGES: PhilosophyStage[] = [
     label: "DESIGN",
     headline: "Structure the flow and data model.",
     summary:
-      "I shape clean UI states, REST contracts, and MongoDB schemas together so frontend interactions and backend boundaries stay predictable.",
-    focus: "Information flow · API contracts · Data modeling",
+      "I plan screen states, API rules, and database structure together so what users click and how data gets saved stay in sync.",
+    focus: "User flow · API contracts · Data modeling",
   },
   {
     id: "develop",
@@ -32,8 +32,8 @@ export const PHILOSOPHY_STAGES: PhilosophyStage[] = [
     label: "DEVELOP",
     headline: "Build modular, readable systems.",
     summary:
-      "Using React, TypeScript, Node.js, and Express, I write maintainable modules with clear validation, error handling, and accessible UI semantics.",
-    focus: "TypeScript · Component architecture · Secure APIs",
+      "Using React, TypeScript, Node.js, and Express, I write clean modules with instant form validation, safe error handling, and accessible screens.",
+    focus: "TypeScript · Reusable UI · Secure APIs",
   },
   {
     id: "deploy",
@@ -41,7 +41,7 @@ export const PHILOSOPHY_STAGES: PhilosophyStage[] = [
     label: "DEPLOY",
     headline: "Ship with repeatable automation.",
     summary:
-      "I connect version control and CI/CD pipelines so builds, environment configuration, and releases reach production reliably.",
+      "I connect version control and automated release checks (CI/CD) so updates go live reliably without manual guesswork.",
     focus: "GitHub Actions · CI/CD · Production readiness",
   },
   {
@@ -95,15 +95,15 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: "Interfaces that feel right.",
     text: "Building clean, responsive React and TypeScript experiences that feel natural to use. Thoughtful layouts, reusable components, multilingual support and attention to the smallest interaction details.",
     points: [
-      "Strict TypeScript state & prop contracts",
-      "Fluid grid systems across mobile & desktop",
-      "Composable UI primitives & design tokens",
-      "Keyboard navigation, ARIA & accessible semantics",
-      "Render discipline & bundle performance tuning",
+      "Bug-resistant, interactive screens built with React & TypeScript",
+      "Responsive layouts that work cleanly on phones, tablets & desktops",
+      "Reusable design system components for faster future updates",
+      "Accessible keyboard navigation & screen-reader friendly structure",
+      "Fast page loads and smooth, distraction-free transitions",
     ],
     tags: "React · TypeScript · UI Engineering",
     architectureNote:
-      "Focused on predictable UI state, clean component boundaries, and smooth interactions across screen sizes.",
+      "Built for everyday clarity and speed—keeping UI state predictable and maintainable as your product grows.",
     primaryRedirect: {
       label: "View Frontend case study",
       anchor: "#project-patient-intake",
@@ -120,15 +120,15 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: "Systems that work.",
     text: "Designing dependable backend systems with Node.js, Express and MongoDB. From REST APIs and authentication to structured data and secure application workflows.",
     points: [
-      "Route–controller–service layer separation",
-      "Request schema validation & error normalization",
-      "Relational & document data modeling",
-      "Role-based access & token verification guards",
-      "Defensive failure handling & audit logging",
+      "Well-organized server architecture with Node.js & Express",
+      "Automatic data checks so incomplete or invalid entries are blocked early",
+      "Clean MongoDB & PostgreSQL data models built for long-term scale",
+      "Secure login, permissions & role checks protecting private records",
+      "Reliable error handling & logging so issues are caught quickly",
     ],
     tags: "Node.js · Express · MongoDB",
     architectureNote:
-      "Built around explicit input validation, modular service boundaries, and reliable database access patterns.",
+      "Built around clear input checks, modular server logic, and safe database access so business rules stay protected.",
     primaryRedirect: {
       label: "View Backend case study",
       anchor: "#project-acting-driver",
@@ -145,22 +145,22 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: "Products that connect.",
     text: "Bringing different technologies together to make applications more useful. Payment integrations, OCR processing, PDF generation and automated deployment workflows.",
     points: [
-      "Idempotent REST & webhook orchestration",
-      "Stripe checkout & prepayment intents",
-      "Document extraction & HTML-to-PDF pipelines",
-      "GitHub Actions CI/CD release automation",
-      "Python ML classification endpoints",
+      "Reliable API & webhook connections with safe retry handling",
+      "Seamless Stripe checkout & verified prepayment confirmation",
+      "Automated ID scanning (OCR) & one-click PDF document generation",
+      "Automated build and launch pipelines via GitHub Actions (CI/CD)",
+      "AI document search & question-answering workflows (RAG)",
     ],
     tags: "Stripe · OCR · CI/CD",
     architectureNote:
-      "Connecting external services safely with verified webhooks, clear fallback states, and practical automation that removes manual work.",
+      "Connects payments, document tools, and automation safely—replacing manual follow-ups with reliable workflows.",
     primaryRedirect: {
       label: "View Product Engineering case study",
-      anchor: "#project-url-shield",
+      anchor: "#project-knowledgebase-ai",
     },
     relatedProjects: [
       { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
-      { title: "URL Shield", anchor: "#project-url-shield" },
+      { title: "KnowledgeBase AI", anchor: "#project-knowledgebase-ai" },
     ],
     schematicId: "product",
   },
@@ -177,14 +177,16 @@ export type ProjectCaseStudy = {
   id: string;
   slug: string;
   number: string;
-  status: "LIVE" | "PROTOTYPE" | "CONCEPT" | "IN DEVELOPMENT";
+  status: "LIVE" | "SOON" | "PROTOTYPE" | "CONCEPT" | "IN DEVELOPMENT";
   type: string;
+  scope: string;
   title: string;
   summary: string;
   tags: string[];
   className: string;
-  mockup: "healthcare" | "travel" | "security" | "photography";
+  mockup: "healthcare" | "travel" | "knowledge" | "photography";
   overview: string;
+  impact: string;
   problem: string;
   targetUsers: string;
   contribution: string;
@@ -193,6 +195,7 @@ export type ProjectCaseStudy = {
   architectureSummary: string;
   architectureNodes: ProjectArchNode[];
   availabilityNote: string;
+  liveUrl?: string;
 };
 
 export const PROJECTS: ProjectCaseStudy[] = [
@@ -202,6 +205,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     number: "01",
     status: "LIVE",
     type: "Healthcare SaaS / Frontend",
+    scope: "Production Team · Healthcare SaaS",
     title: "Patient Intake & Prepayment",
     summary:
       "Making the patient journey simpler. A connected healthcare workflow bringing patient intake, appointments and prepayments into one streamlined experience, with Stripe payments, OCR document capture and multilingual support.",
@@ -210,62 +214,64 @@ export const PROJECTS: ProjectCaseStudy[] = [
     mockup: "healthcare",
     overview:
       "A production healthcare SaaS platform that replaces fragmented clinic check-ins with a single guided digital session scoped strictly to each authorized clinic.",
+    impact:
+      "Replaces paper clipboards and manual ID re-entry with one secure self-service check-in—saving front-desk staff time and confirming prepayments before arrival.",
     problem:
-      "Patients often face paper forms on arrival, manual re-entry of ID details, and disconnected payment desks—while clinics need strict origin isolation so unauthorized links can never open intake forms.",
+      "Patients often face paper forms on arrival, manual re-entry of ID details, and disconnected payment desks—while clinics need strict access protection so unauthorized links can never open intake forms.",
     targetUsers:
       "Patients checking in via clinic invite links and front-desk staff managing verification and prepayments.",
     contribution:
-      "Engineered the React/TypeScript intake UI, i18n localization, clinic-origin verification, Stripe checkout, OCR capture, and Node.js endpoints.",
+      "Built the React/TypeScript intake screens, multi-language switching, clinic access verification, Stripe prepayment flow, OCR ID auto-fill, and Node.js endpoints.",
     solution:
-      "Gated every session behind backend clinic-domain and signed-token checks before rendering the intake steps, then connected OCR auto-fill, PDF summary generation, and Stripe prepayment confirmation.",
+      "Every session checks the clinic link and security token on the server before opening the form, then guides patients through OCR ID scan, PDF summary generation, and Stripe prepayment.",
     features: [
-      "Signed-token & clinic-domain access control (403 rejection on mismatch)",
+      "Clinic-verified & token-protected access (blocks unauthorized links)",
       "Multi-step registration with appointment slot selection",
-      "In-flow Stripe prepayment & confirmation receipts",
-      "OCR ID capture & clinic-ready PDF generation",
-      "i18n multilingual UI switching",
+      "In-flow Stripe prepayment & instant confirmation receipts",
+      "ID card scanning (OCR) that auto-fills details & creates clinic PDFs",
+      "Multi-language UI switching (i18n) for diverse patients",
     ],
     architectureSummary:
-      "The React + TypeScript client validates the clinic origin and signed URL token through Node.js/Express middleware before unlocking intake steps, MongoDB persistence, OCR/PDF services, and Stripe.",
+      "Every visit starts with a security check on the clinic link and token (Node.js/Express) before unlocking the React + TypeScript forms, MongoDB storage, ID scanning/PDF tools, and Stripe payments.",
     architectureNodes: [
       {
         id: "gate",
         label: "Domain + Token Gate",
-        layer: "Access Control",
+        layer: "Security Check",
         detail:
-          "Verifies the clinic origin and signed URL token on the backend before opening a session; mismatched requests are rejected.",
+          "Verifies the clinic origin and signed invite link before opening a session—blocking mismatched or unauthorized requests immediately.",
       },
       {
         id: "ui",
         label: "React + TS Intake UI",
-        layer: "Frontend",
+        layer: "User Screen",
         detail:
-          "Multilingual step-by-step forms, inline validation, and Stripe Elements prepayment confirmation.",
+          "Guides patients step-by-step in their preferred language with instant field validation and Stripe payment checkout.",
       },
       {
         id: "api",
         label: "Node.js / Express API",
-        layer: "Backend",
+        layer: "Backend Logic",
         detail:
-          "Validates patient payloads, orchestrates OCR/PDF jobs, and synchronizes payment states.",
+          "Validates patient entries, coordinates ID scanning and PDF creation, and updates payment status safely.",
       },
       {
         id: "services",
         label: "Stripe + OCR + PDF",
-        layer: "Integrations",
+        layer: "Partner Tools",
         detail:
-          "Handles prepayment intents via Stripe, extracts ID fields with OCR, and builds summary PDFs.",
+          "Processes card prepayments via Stripe, extracts ID details automatically with OCR, and prepares summary PDFs for the clinic.",
       },
       {
         id: "db",
         label: "MongoDB Records",
         layer: "Database",
         detail:
-          "Persists structured intake submissions, appointment slots, and payment status references.",
+          "Saves structured patient submissions, appointment slots, and payment confirmation references reliably.",
       },
     ],
     availabilityNote:
-      "Confidential client-based healthcare SaaS (domain & token protected). Live URL and production screenshots are restricted; illustrative simulation shown.",
+      "Confidential client healthcare SaaS (access protected by clinic domain & token). Live URL and production screenshots are restricted; interactive simulation shown.",
   },
   {
     id: "project-acting-driver",
@@ -273,6 +279,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     number: "02",
     status: "CONCEPT",
     type: "Marketplace / Full-stack",
+    scope: "Product Concept · Full-Stack Build",
     title: "Acting Driver",
     summary:
       "A practical idea for a real-world problem. A marketplace concept connecting people who need their cars moved between cities with drivers, starting with the Erode to Kanyakumari route.",
@@ -281,103 +288,108 @@ export const PROJECTS: ProjectCaseStudy[] = [
     mockup: "travel",
     overview:
       "An intercity car-relocation concept built around vetted acting drivers and transparent point-to-point trip scheduling.",
+    impact:
+      "Turns informal word-of-mouth phone calls into one clear booking workflow where owners can schedule a trip and match with verified drivers.",
     problem:
       "Car owners relocating or traveling between regional cities rarely have a reliable way to book verified drivers for one-way trips without informal word-of-mouth referrals.",
     targetUsers:
       "Vehicle owners scheduling intercity transfers and local acting drivers taking verified trip assignments.",
     contribution:
-      "Designed the product concept, React booking flow, driver-matching screens, and MERN stack data schema.",
+      "Designed the product concept, React booking flow, driver-matching screens, and full-stack MERN database structure.",
     solution:
       "Structured a focused booking interface where owners set pickup, destination, and schedule to match directly with verified driver profiles along the corridor.",
     features: [
-      "Erode ↔ Kanyakumari corridor booking flow",
-      "Pickup, destination & trip schedule selector",
-      "Verified driver profile cards & trip status view",
-      "MERN data model separating drivers, trips & routes",
+      "Erode ↔ Kanyakumari intercity route booking flow",
+      "Simple pickup, destination & trip schedule selector",
+      "Verified driver profile cards & live trip status view",
+      "Organized database structure separating drivers, trips & routes",
     ],
     architectureSummary:
-      "A React booking client communicates with an Express REST layer and MongoDB collections for driver records, route metadata, and trip requests.",
+      "A clean React booking screen connects to an Express server API and MongoDB database storing driver profiles, route details, and trip bookings.",
     architectureNodes: [
       {
         id: "ui",
         label: "React Booking UI",
-        layer: "Frontend",
+        layer: "User Screen",
         detail:
-          "Route visualization, pickup/destination inputs, and verified driver summary cards.",
+          "Lets car owners pick pickup/drop cities, view the route, and review verified driver summary cards.",
       },
       {
         id: "api",
         label: "Express Booking API",
-        layer: "Backend",
+        layer: "Backend Logic",
         detail:
-          "Validates route requests, enforces owner/driver roles, and tracks booking status.",
+          "Validates trip details, separates car-owner and driver permissions, and updates trip booking status.",
       },
       {
         id: "db",
         label: "MongoDB Collections",
         layer: "Database",
         detail:
-          "Stores driver profiles, trip bookings, and corridor metadata with indexed references.",
+          "Stores driver profiles, scheduled bookings, and corridor route records cleanly without duplication.",
       },
     ],
     availabilityNote:
       "Concept project; architecture walkthrough and prototype details available on request.",
   },
   {
-    id: "project-url-shield",
-    slug: "url-shield",
+    id: "project-knowledgebase-ai",
+    slug: "knowledgebase-ai",
     number: "03",
-    status: "PROTOTYPE",
-    type: "AI/ML / Security",
-    title: "URL Shield",
+    status: "SOON",
+    type: "AI / Document Workspace",
+    scope: "In Development · AI Workspace",
+    title: "KnowledgeBase AI",
     summary:
-      "One suspicious link can make a difference. A machine-learning hackathon project that classifies URLs as safe or potentially phishing through a simple, instant-check web interface.",
-    tags: ["Python", "ML", "React"],
-    className: "project-orbit",
-    mockup: "security",
+      "Turning scattered docs into instant answers. An AI knowledge workspace in progress that organizes PDFs, notes, and internal guides so teams can ask questions in plain language and get source-backed answers.",
+    tags: ["Next.js", "TypeScript", "Node.js", "AI / RAG"],
+    className: "project-knowledgebase",
+    mockup: "knowledge",
     overview:
-      "A hackathon security prototype built to give non-technical users a fast signal on unfamiliar links before opening them.",
+      "A workspace built to turn static company documents, guides, and team notes into a searchable AI assistant with clear source citations.",
+    impact:
+      "Eliminates time spent searching through scattered folders and PDFs by delivering plain-language answers linked back to the exact source file.",
     problem:
-      "Shortened or lookalike links shared over chat and email make it hard for everyday users to spot phishing attempts at a glance.",
+      "Teams waste valuable time digging through scattered PDFs, folders, and docs just to find one policy, process step, or technical detail.",
     targetUsers:
-      "Everyday web users sanity-checking unfamiliar links before clicking.",
+      "Founders, product teams, and operations staff who need reliable answers straight from their own documents.",
     contribution:
-      "Built the React scanner UI, API integration, and presentation of Python ML verdicts.",
+      "Designing and building the upload workspace, document indexing pipeline, smart search flow, and source-cited Q&A interface.",
     solution:
-      "Connected a distraction-free single-input web checker to a Python feature extractor and trained classifier that scores lexical URL signals in real time.",
+      "Uploaded files are broken into searchable sections so each natural-language question pulls matching passages first and replies with linked citations.",
     features: [
-      "Single-input URL scan with instant verdict",
-      "Lexical feature extraction & Python ML scoring",
-      "Clear safe vs. suspicious visual indicators",
-      "Lightweight, focused web interface",
+      "Document upload & automatic searchable indexing",
+      "Plain-language Q&A grounded strictly in your uploaded files",
+      "Source citations pointing to the exact document & section",
+      "Clean workspace to organize knowledge spaces by topic",
     ],
     architectureSummary:
-      "React submits scanned URLs to a Python inference service that extracts lexical features and returns a classification score.",
+      "Next.js and TypeScript power the Q&A workspace, backed by a Node.js document processing pipeline, semantic search, and source-grounded AI responses.",
     architectureNodes: [
       {
         id: "ui",
-        label: "React Scanner UI",
-        layer: "Frontend",
+        label: "Workspace UI",
+        layer: "User Screen",
         detail:
-          "Validates URL syntax, dispatches scan requests, and renders clear status badges.",
+          "Upload documents, pick a topic collection, and ask questions with instant answers and clickable source tags.",
       },
       {
-        id: "ml",
-        label: "Python Feature Extractor",
+        id: "ingest",
+        label: "Document Indexing",
         layer: "Processing",
         detail:
-          "Parses domain length, path tokens, and heuristic indicators into model features.",
+          "Reads uploaded PDFs and notes, breaks text into clean sections, and prepares them for fast meaning-based search.",
       },
       {
-        id: "model",
-        label: "ML Classifier",
-        layer: "Inference",
+        id: "retrieval",
+        label: "RAG Retrieval & AI",
+        layer: "AI Search",
         detail:
-          "Evaluates extracted URL signals and outputs the classification verdict.",
+          "Finds the closest matching document passages for a question and writes a grounded answer citing the original file.",
       },
     ],
     availabilityNote:
-      "Hackathon prototype; code walkthrough and model pipeline notes available on request.",
+      "Upcoming project (launching soon); interactive preview and architecture walkthrough available on request.",
   },
   {
     id: "project-nigazh",
@@ -385,6 +397,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     number: "04",
     status: "LIVE",
     type: "Freelance / Brand website",
+    scope: "Solo Freelance · Brand & Web",
     title: "Nigazh Photography",
     summary:
       "Giving visual stories a digital home. A cinematic website for an Indian wedding and event photography studio, bringing together brand identity, custom logo direction and an immersive photography gallery.",
@@ -393,6 +406,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     mockup: "photography",
     overview:
       "An editorial showcase crafted for Nigazh Photography to pair bespoke studio branding with distraction-free wedding storytelling.",
+    impact:
+      "Gives the studio a distinct visual identity so couples can browse curated wedding stories comfortably on mobile and reach out easily.",
     problem:
       "Off-the-shelf portfolio templates flatten emotional pacing and fail to communicate a studio’s distinct visual voice.",
     targetUsers:
@@ -402,27 +417,27 @@ export const PROJECTS: ProjectCaseStudy[] = [
     solution:
       "Designed a dark, warm-toned visual system with story-first typography, curated gallery strips, and direct studio inquiry routing.",
     features: [
-      "Bespoke wordmark & editorial palette",
-      "Story-first hero & display typography",
-      "Curated photography & film showcase",
-      "Mobile-first navigation & inquiry flow",
+      "Custom brand identity, wordmark & warm editorial palette",
+      "Story-first hero & clean display typography",
+      "Curated photography & wedding film showcase",
+      "Mobile-first navigation & direct booking inquiry flow",
     ],
     architectureSummary:
-      "Prototyped in Figma and built with React, prioritizing crisp typography, visual rhythm, and responsive gallery layouts.",
+      "Designed from scratch in Figma and built with React, focusing on visual rhythm, fast loading galleries, and mobile responsiveness.",
     architectureNodes: [
       {
         id: "brand",
         label: "Figma Brand System",
         layer: "Design",
         detail:
-          "Established the warm dark palette, type hierarchy, and custom studio wordmark.",
+          "Established the warm dark palette, typography scale, and custom studio wordmark.",
       },
       {
         id: "ui",
         label: "Responsive React UI",
-        layer: "Frontend",
+        layer: "User Screen",
         detail:
-          "Delivers fluid hero framing, curated gallery views, and direct contact routing.",
+          "Delivers fluid hero framing, curated gallery views, and direct studio inquiry routing across phones and desktops.",
       },
     ],
     availabilityNote:
@@ -1009,12 +1024,12 @@ export const PROCESS_STAGES: ProcessStage[] = [
     summary:
       "Turn ideas into clear user flows, thoughtful architecture and a direction worth building.",
     whatHappens:
-      "I map out screen states, REST API boundaries, database schemas, and third-party integration points so frontend and backend fit together cleanly.",
+      "I map out screen states, backend API rules, database layout, and third-party tools so every interaction fits together smoothly.",
     clientExpectation:
       "Clear visibility into how the product will look, behave, and handle data before full build begins.",
     deliverables: [
       "Screen & interaction flows",
-      "API & MongoDB schema outline",
+      "API & database structure outline",
       "Integration plan",
     ],
   },
@@ -1024,13 +1039,13 @@ export const PROCESS_STAGES: ProcessStage[] = [
     summary:
       "Develop the interface, backend, integrations and essential functionality with care.",
     whatHappens:
-      "I ship responsive React/TypeScript views, Node.js/Express endpoints, validation, auth checks, and Stripe or OCR services in clean increments.",
+      "I build responsive React/TypeScript screens, Node.js/Express server logic, input checks, login security, and Stripe or ID-scan tools in reviewable steps.",
     clientExpectation:
       "Steady, reviewable progress with attention to accessibility, edge-case states, and responsive behavior.",
     deliverables: [
-      "Frontend components & states",
-      "Backend APIs & persistence",
-      "Connected third-party flows",
+      "Frontend screens & interactive states",
+      "Backend server & database saving",
+      "Connected payment & document tools",
     ],
   },
   {
@@ -1039,11 +1054,11 @@ export const PROCESS_STAGES: ProcessStage[] = [
     summary:
       "Test, deploy, monitor and continuously improve the product in the real world.",
     whatHappens:
-      "I verify critical user journeys, run CI checks, launch cleanly, and refine usability and performance as real feedback arrives.",
+      "I test key customer journeys, run automated build checks (CI), launch cleanly, and refine usability and speed as real feedback arrives.",
     clientExpectation:
       "A reliable release with clean handoff and clear next steps for iteration.",
     deliverables: [
-      "Production deployment & CI/CD",
+      "Live deployment & automated checks",
       "Cross-device QA verification",
       "Post-launch refinements",
     ],
@@ -1072,45 +1087,49 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
         name: "React",
         accent: true,
         useCase:
-          "Component-driven UI engineering for multi-step healthcare intake, booking flows, and interactive brand sites.",
+          "Powers interactive user interfaces—from multi-step healthcare intake and booking flows to fast editorial websites.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
           { title: "Acting Driver", anchor: "#project-acting-driver" },
-          { title: "URL Shield", anchor: "#project-url-shield" },
+          { title: "KnowledgeBase AI", anchor: "#project-knowledgebase-ai" },
           { title: "Nigazh Photography", anchor: "#project-nigazh" },
         ],
       },
       {
         name: "TypeScript",
         useCase:
-          "Strict payload contracts, safer UI state transitions, and maintainable frontend-backend alignment.",
+          "Catches data and UI bugs before launch by keeping frontend screens and backend API payloads strictly aligned.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
+          { title: "KnowledgeBase AI", anchor: "#project-knowledgebase-ai" },
         ],
       },
       {
         name: "Next.js",
         useCase:
-          "App Router architecture, SSR/static optimization, and full-stack TypeScript web experiences.",
-        projects: [{ title: "Portfolio Architecture", anchor: "#lab" }],
+          "Delivers fast, SEO-ready full-stack web apps with smooth navigation and built-in server capabilities.",
+        projects: [
+          { title: "KnowledgeBase AI", anchor: "#project-knowledgebase-ai" },
+          { title: "Portfolio Architecture", anchor: "#lab" },
+        ],
       },
       {
         name: "Tailwind CSS",
         accent: true,
         useCase:
-          "Rapid, token-consistent styling alongside bespoke editorial layouts and responsive utility control.",
+          "Keeps typography, spacing, and responsive mobile-to-desktop layouts consistent and quick to iterate.",
         projects: [{ title: "Portfolio Design System", anchor: "#top" }],
       },
       {
         name: "shadcn/ui",
         useCase:
-          "Accessible Radix-based UI primitives customized with Tailwind CSS tokens for clean, composable interfaces.",
+          "Provides accessible, keyboard-friendly UI building blocks customized to match each product's brand.",
         projects: [{ title: "Portfolio Design System", anchor: "#top" }],
       },
       {
         name: "i18n",
         useCase:
-          "Multilingual localization and language-switching workflows so diverse users can navigate products effortlessly.",
+          "Lets products switch languages smoothly so patients and customers can read every step in their preferred language.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
         ],
@@ -1124,17 +1143,18 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
       {
         name: "Node.js",
         useCase:
-          "Runtime for RESTful APIs, authentication workflows, payment orchestration, and document processing.",
+          "Runs server-side APIs, secure logins, payment workflows, and document automation behind the scenes.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
           { title: "Acting Driver", anchor: "#project-acting-driver" },
+          { title: "KnowledgeBase AI", anchor: "#project-knowledgebase-ai" },
         ],
       },
       {
         name: "Express.js",
         accent: true,
         useCase:
-          "Clean routing, validation middleware, role-based access checks, and predictable error handling.",
+          "Organizes API routes, input checks, user permissions, and clear error responses cleanly.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
           { title: "Acting Driver", anchor: "#project-acting-driver" },
@@ -1149,7 +1169,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
       {
         name: "MongoDB",
         useCase:
-          "Flexible document modeling for patient intake records, driver profiles, and intercity trip workflows.",
+          "Stores flexible customer profiles, patient intake records, and trip bookings reliably as products evolve.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
           { title: "Acting Driver", anchor: "#project-acting-driver" },
@@ -1159,7 +1179,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
         name: "PostgreSQL",
         accent: true,
         useCase:
-          "Relational data modeling, structured queries, foreign-key integrity, and transactional persistence.",
+          "Handles structured, relational records where strict financial or multi-table data integrity matters.",
         projects: [{ title: "Engineering Lab", anchor: "#lab" }],
       },
     ],
@@ -1171,7 +1191,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
       {
         name: "Git",
         useCase:
-          "Disciplined branching, clean commit history, and collaborative code review workflows.",
+          "Tracks every change cleanly so features and fixes stay organized across solo or team builds.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
         ],
@@ -1180,7 +1200,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
         name: "GitHub Actions",
         accent: true,
         useCase:
-          "Automated build checks, linting, and continuous deployment pipelines.",
+          "Automatically tests code quality and deploys updates safely so releases don't break live apps.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
         ],
@@ -1188,7 +1208,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
       {
         name: "Stripe",
         useCase:
-          "Secure prepayment intents, checkout flows, and verified payment confirmation states.",
+          "Handles secure online checkouts, prepayments, and verified payment confirmations without storing card numbers.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
         ],
@@ -1196,7 +1216,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
       {
         name: "AWS",
         useCase:
-          "Cloud hosting, asset storage, and production deployment infrastructure.",
+          "Provides reliable cloud hosting, file storage, and production infrastructure as traffic grows.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
         ],
@@ -1204,7 +1224,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
       {
         name: "Figma",
         useCase:
-          "Design systems, brand direction, wireframing, and interactive product prototypes before engineering.",
+          "Turns early ideas into visual layouts and clickable prototypes so clients can review screens before coding starts.",
         projects: [
           { title: "Nigazh Photography", anchor: "#project-nigazh" },
         ],

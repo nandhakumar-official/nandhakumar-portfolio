@@ -18,10 +18,10 @@ function CapabilitySchematic({ id }: { id: CapabilityItem["schematicId"] }) {
         <text x="30" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">UI</text>
         <line x1="56" y1="28" x2="82" y2="28" stroke="#ff4d00" strokeWidth="1.2" />
         <rect x="82" y="14" width="56" height="28" rx="4" fill="none" stroke="#ff4d00" strokeOpacity="0.85" />
-        <text x="110" y="31" textAnchor="middle" fill="#fffdf7" fontSize="8" fontFamily="var(--mono)">STATE</text>
+        <text x="110" y="31" textAnchor="middle" fill="#fffdf7" fontSize="8" fontFamily="var(--mono)">FLOW</text>
         <line x1="138" y1="28" x2="164" y2="28" stroke="currentColor" strokeOpacity="0.45" />
         <rect x="164" y="14" width="52" height="28" rx="4" fill="none" stroke="currentColor" strokeOpacity="0.45" />
-        <text x="190" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">A11Y</text>
+        <text x="190" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">ACCESS</text>
       </svg>
     );
   }
@@ -37,10 +37,10 @@ function CapabilitySchematic({ id }: { id: CapabilityItem["schematicId"] }) {
         <text x="30" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">API</text>
         <line x1="56" y1="28" x2="82" y2="28" stroke="#ff4d00" strokeWidth="1.2" />
         <rect x="82" y="14" width="56" height="28" rx="4" fill="none" stroke="#ff4d00" strokeOpacity="0.85" />
-        <text x="110" y="31" textAnchor="middle" fill="#fffdf7" fontSize="8" fontFamily="var(--mono)">AUTH</text>
+        <text x="110" y="31" textAnchor="middle" fill="#fffdf7" fontSize="8" fontFamily="var(--mono)">SECURITY</text>
         <line x1="138" y1="28" x2="164" y2="28" stroke="currentColor" strokeOpacity="0.45" />
         <rect x="164" y="14" width="52" height="28" rx="4" fill="none" stroke="currentColor" strokeOpacity="0.45" />
-        <text x="190" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">MONGO</text>
+        <text x="190" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">DATA</text>
       </svg>
     );
   }
@@ -55,10 +55,10 @@ function CapabilitySchematic({ id }: { id: CapabilityItem["schematicId"] }) {
       <text x="30" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">STRIPE</text>
       <line x1="56" y1="28" x2="82" y2="28" stroke="#ff4d00" strokeWidth="1.2" />
       <rect x="82" y="14" width="56" height="28" rx="4" fill="none" stroke="#ff4d00" strokeOpacity="0.85" />
-      <text x="110" y="31" textAnchor="middle" fill="#fffdf7" fontSize="8" fontFamily="var(--mono)">OCR/ML</text>
+      <text x="110" y="31" textAnchor="middle" fill="#fffdf7" fontSize="8" fontFamily="var(--mono)">OCR / AI</text>
       <line x1="138" y1="28" x2="164" y2="28" stroke="currentColor" strokeOpacity="0.45" />
       <rect x="164" y="14" width="52" height="28" rx="4" fill="none" stroke="currentColor" strokeOpacity="0.45" />
-      <text x="190" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">CI/CD</text>
+      <text x="190" y="31" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="var(--mono)">AUTO</text>
     </svg>
   );
 }
@@ -174,7 +174,7 @@ export default function ServicesSection({
                   aria-controls={`capability-panel-${service.number}`}
                   className="shrink-0 font-[family-name:var(--mono)] text-[8.5px] uppercase tracking-[0.08em] text-[#aaa6a0] transition-colors hover:text-[var(--white)]"
                 >
-                  {isOpen ? "Hide note −" : "Architecture +"}
+                  {isOpen ? "Hide note −" : "How it helps +"}
                 </button>
               </div>
 

@@ -41,18 +41,20 @@ const HEALTHCARE_I18N = {
   },
 } as const;
 
-const SHIELD_SAMPLES = [
+const KNOWLEDGE_SAMPLES = [
   {
-    url: "https://example.com/login",
-    safe: true,
-    title: "No threats detected",
-    desc: "This URL appears safe to visit.",
+    query: "What is our clinic onboarding checklist?",
+    answer:
+      "Verify clinic origin URL, upload branding assets, and configure Stripe prepayment rules before invite links go live.",
+    source: "Onboarding_SOP.pdf · Page 4",
+    docs: ["Onboarding_SOP.pdf", "API_Spec.md", "FAQ_Guide.docx"],
   },
   {
-    url: "http://verify-account-login.example/auth",
-    safe: false,
-    title: "Suspicious pattern flagged",
-    desc: "Lexical features match phishing indicators.",
+    query: "How are uploaded documents indexed?",
+    answer:
+      "Files are parsed into semantic chunks, embedded into vector storage, and retrieved with source page references.",
+    source: "Architecture_Notes.md · Section 2",
+    docs: ["Onboarding_SOP.pdf", "Architecture_Notes.md", "Security.pdf"],
   },
 ] as const;
 
@@ -77,7 +79,7 @@ export default function BrowserMockup({
   const [hcLang, setHcLang] = useState<"EN" | "ES" | "TA">("EN");
   const [tokenValid, setTokenValid] = useState(true);
   const [reverseRoute, setReverseRoute] = useState(false);
-  const [shieldIndex, setShieldIndex] = useState(0);
+  const [kbIndex, setKbIndex] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
 
   const rotationClass = flat
@@ -87,7 +89,7 @@ export default function BrowserMockup({
       : "-rotate-[2.5deg]";
 
   const t = HEALTHCARE_I18N[hcLang];
-  const shield = SHIELD_SAMPLES[shieldIndex];
+  const kb = KNOWLEDGE_SAMPLES[kbIndex];
   const photo = PHOTO_STORIES[photoIndex];
 
   return (
@@ -325,52 +327,63 @@ export default function BrowserMockup({
         </div>
       )}
 
-      {/* 03 URL Shield */}
-      {type === "security" && (
-        <div className="block min-h-[330px] bg-[#f7f6ff] p-[45px] text-center max-[900px]:min-h-[240px] max-[560px]:min-h-[180px] max-[560px]:px-3 max-[560px]:py-[22px]">
-          <div className="shield-mark mx-auto mb-3.5 grid h-[42px] w-[38px] place-items-center bg-[var(--ink)] font-[family-name:var(--display)] text-[var(--white)]">
-            S
+      {/* 03 KnowledgeBase AI */}
+      {type === "knowledge" && (
+        <div className="block min-h-[330px] bg-[#f7f6ff] p-7 text-left max-[900px]:min-h-[240px] max-[560px]:min-h-[180px] max-[560px]:p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-[family-name:var(--mono)] text-[7px] tracking-[0.08em] text-[var(--acid)]">
+              KNOWLEDGEBASE AI · COMING SOON
+            </span>
+            <span className="rounded-full border border-[var(--line)] bg-[var(--white)] px-2 py-0.5 font-[family-name:var(--mono)] text-[6.5px] uppercase text-[var(--muted)]">
+              RAG WORKSPACE
+            </span>
           </div>
-          <div className="font-[family-name:var(--mono)] text-[7px] tracking-[0.08em] text-[var(--acid)]">
-            URL SHIELD · INSTANT CHECK
-          </div>
-          <h4 className="mb-5 mt-[9px] font-[family-name:var(--display)] text-[clamp(19px,2.3vw,34px)] leading-none tracking-[-0.05em]">
-            Is this link safe?
+
+          <h4 className="mb-4 mt-0 font-[family-name:var(--display)] text-[clamp(19px,2.2vw,30px)] leading-none tracking-[-0.04em]">
+            Ask your docs anything.
           </h4>
-          <div className="mx-auto flex max-w-[390px] items-center justify-between border border-[var(--ink)] py-1.5 pl-[13px] pr-1.5 text-left font-[family-name:var(--mono)] text-[7px]">
-            <span className="truncate pr-2">{shield.url}</span>
+
+          <div className="mb-3.5 flex flex-wrap gap-1.5">
+            {kb.docs.map((doc) => (
+              <span
+                key={doc}
+                className="rounded-full border border-[var(--line)] bg-[var(--white)] px-2.5 py-1 font-[family-name:var(--mono)] text-[6.5px] text-[var(--ink)]"
+              >
+                {doc}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between border border-[var(--ink)] bg-[var(--white)] py-1.5 pl-3 pr-1.5 font-[family-name:var(--mono)] text-[7.5px]">
+            <span className="truncate pr-2">{kb.query}</span>
             {interactive ? (
               <button
                 type="button"
                 onClick={() =>
-                  setShieldIndex((idx) => (idx + 1) % SHIELD_SAMPLES.length)
+                  setKbIndex((idx) => (idx + 1) % KNOWLEDGE_SAMPLES.length)
                 }
-                className="shrink-0 bg-[var(--ink)] p-2.5 text-[7px] text-[var(--white)] transition-colors hover:bg-[var(--acid)]"
+                className="shrink-0 bg-[var(--ink)] px-2.5 py-2 text-[7px] text-[var(--white)] transition-colors hover:bg-[var(--acid)]"
               >
-                TEST NEXT URL
+                TRY NEXT PROMPT
               </button>
             ) : (
-              <b className="bg-[var(--ink)] p-[11px] text-[var(--white)]">
-                SCAN URL
+              <b className="shrink-0 bg-[var(--ink)] px-2.5 py-2 text-[var(--white)]">
+                ASK AI
               </b>
             )}
           </div>
-          <div
-            className={`mx-auto mt-[18px] flex max-w-[300px] items-center gap-3 p-[13px] text-left ${shield.safe
-                ? "bg-[#e2f5e9] text-[#276445]"
-                : "bg-[#ffece8] text-[#9b2c1a]"
-              }`}
-          >
-            <i
-              className={`grid h-[25px] w-[25px] shrink-0 place-items-center rounded-full not-italic text-white ${shield.safe ? "bg-[#276445]" : "bg-[#d9381e]"
-                }`}
-            >
-              {shield.safe ? "✓" : "!"}
-            </i>
-            <span className="font-[family-name:var(--mono)] text-[6px]">
-              <b className="mb-[3px] block text-[8px]">{shield.title}</b>
-              {shield.desc}
-            </span>
+
+          <div className="mt-3.5 border border-[var(--line)] bg-[var(--white)] p-3.5">
+            <div className="mb-1.5 flex items-center justify-between font-[family-name:var(--mono)] text-[6.5px] uppercase tracking-[0.08em]">
+              <span className="inline-flex items-center gap-1.5 text-[var(--acid)]">
+                <i className="h-1.5 w-1.5 rounded-full bg-[var(--acid)]" />
+                GROUNDED ANSWER
+              </span>
+              <span className="text-[var(--muted)]">{kb.source}</span>
+            </div>
+            <p className="m-0 text-[10.5px] leading-[1.55] text-[var(--ink)] max-[560px]:text-[9.5px]">
+              {kb.answer}
+            </p>
           </div>
         </div>
       )}

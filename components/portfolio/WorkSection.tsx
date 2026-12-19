@@ -10,7 +10,7 @@ import SectionLabel from "./SectionLabel";
 const VISUAL_BG: Record<ProjectCaseStudy["mockup"], string> = {
   healthcare: "bg-[#d9ff42] text-[var(--ink)]",
   travel: "bg-[#ff714b] text-[var(--ink)]",
-  security: "bg-[#bbb3ff] text-[var(--ink)]",
+  knowledge: "bg-[#bbb3ff] text-[var(--ink)]",
   photography: "bg-[var(--ink)] text-[var(--white)]",
 };
 
@@ -292,6 +292,15 @@ export default function WorkSection({
 
                       <div>
                         <span className="mb-2 block font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.1em] text-[var(--acid)]">
+                          Scope &amp; Role
+                        </span>
+                        <p className="m-0 font-[family-name:var(--mono)] text-[11px] uppercase tracking-[0.06em] text-[var(--ink)]">
+                          {activeProject.scope}
+                        </p>
+                      </div>
+
+                      <div>
+                        <span className="mb-2 block font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.1em] text-[var(--acid)]">
                           Technologies used
                         </span>
                         <div className="flex flex-wrap gap-[7px]">
@@ -310,14 +319,27 @@ export default function WorkSection({
                         <p className="m-0 text-[12.5px] leading-[1.6] text-[var(--muted)]">
                           {activeProject.availabilityNote}
                         </p>
-                        <a
-                          href="#contact-form"
-                          className="group inline-flex w-max items-center gap-[22px] rounded-full border border-[var(--acid)] bg-[var(--acid)] px-[17px] py-[13px] font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.05em] text-[var(--white)] transition-transform duration-250 hover:-translate-y-0.5"
-                          onClick={() => onSelectSlug(null)}
-                        >
-                          Discuss this project{" "}
-                          <ArrowIcon className="w-[18px] -rotate-45 transition-transform duration-250 group-hover:translate-x-[3px]" />
-                        </a>
+                        <div className="flex flex-wrap gap-2.5">
+                          <a
+                            href="#contact-form"
+                            className="group inline-flex w-max items-center gap-[22px] rounded-full border border-[var(--acid)] bg-[var(--acid)] px-[17px] py-[13px] font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.05em] text-[var(--white)] transition-transform duration-250 hover:-translate-y-0.5"
+                            onClick={() => onSelectSlug(null)}
+                          >
+                            Discuss this project{" "}
+                            <ArrowIcon className="w-[18px] -rotate-45 transition-transform duration-250 group-hover:translate-x-[3px]" />
+                          </a>
+                          {activeProject.liveUrl && (
+                            <a
+                              href={activeProject.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group inline-flex w-max items-center gap-3 rounded-full border border-[var(--ink)] px-[17px] py-[13px] font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.05em] text-[var(--ink)] transition-colors duration-250 hover:bg-[var(--ink)] hover:text-[var(--white)]"
+                            >
+                              Visit live site{" "}
+                              <ArrowIcon className="w-[18px] -rotate-45 transition-transform duration-250 group-hover:translate-x-[3px]" />
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
 
@@ -326,8 +348,16 @@ export default function WorkSection({
                         <span className="mb-2 block font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.1em] text-[var(--acid)]">
                           01 Overview
                         </span>
-                        <p className="m-0 text-[14px] leading-[1.7] text-[var(--ink)]">
+                        <p className="m-0 text-[14.5px] leading-[1.72] text-[var(--ink)]">
                           {activeProject.overview}
+                        </p>
+                      </div>
+                      <div className="border-l-2 border-[var(--acid)] bg-[var(--soft)]/70 px-4 py-3.5">
+                        <span className="mb-1.5 block font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.1em] text-[var(--acid)]">
+                          Outcome &amp; Business Impact
+                        </span>
+                        <p className="m-0 text-[14px] leading-[1.68] text-[var(--ink)]">
+                          {activeProject.impact}
                         </p>
                       </div>
                       <div>
@@ -378,6 +408,9 @@ export default function WorkSection({
                   </div>
                 ) : (
                   <div>
+                    <p className="mb-2 mt-0 font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.1em] text-[var(--acid)]">
+                      Click any step below to see how it works behind the scenes
+                    </p>
                     <p className="mb-7 mt-0 max-w-[720px] text-[15px] leading-[1.7]">
                       {activeProject.architectureSummary}
                     </p>

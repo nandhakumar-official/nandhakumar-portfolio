@@ -104,16 +104,18 @@ export default function AboutSection() {
                   className="group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 border-0 bg-transparent p-1.5"
                 >
                   <span
-                    className={`h-2.5 w-2.5 rounded-full border-[1.5px] transition-all duration-250 group-hover:scale-120 group-hover:border-[var(--acid)] group-hover:bg-[var(--acid)] ${isActive
+                    className={`h-2.5 w-2.5 rounded-full border-[1.5px] transition-all duration-250 group-hover:scale-120 group-hover:border-[var(--acid)] group-hover:bg-[var(--acid)] ${
+                      isActive
                         ? "scale-120 border-[var(--acid)] bg-[var(--acid)]"
                         : "border-[var(--ink)] bg-[var(--paper)]"
-                      }`}
+                    }`}
                   />
                   <span
-                    className={`whitespace-nowrap rounded-full border px-[7px] py-[3px] font-[family-name:var(--mono)] text-[8px] tracking-[0.08em] transition-colors duration-250 max-[560px]:px-1.5 max-[560px]:text-[7px] ${isActive
+                    className={`whitespace-nowrap rounded-full border px-[7px] py-[3px] font-[family-name:var(--mono)] text-[8px] tracking-[0.08em] transition-colors duration-250 max-[560px]:px-1.5 max-[560px]:text-[7px] ${
+                      isActive
                         ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--white)]"
                         : "border-[var(--line)] bg-[var(--paper)]"
-                      }`}
+                    }`}
                   >
                     <em className="not-italic text-[var(--acid)]">
                       {stage.number}
@@ -143,10 +145,11 @@ export default function AboutSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveIndex(index)}
-                    className={`rounded-full border px-[9px] py-[5px] font-[family-name:var(--mono)] text-[8px] tracking-[0.08em] transition-colors duration-200 ${isActive
+                    className={`rounded-full border px-[9px] py-[5px] font-[family-name:var(--mono)] text-[8px] tracking-[0.08em] transition-colors duration-200 ${
+                      isActive
                         ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--white)]"
                         : "border-[var(--line)] bg-transparent"
-                      }`}
+                    }`}
                   >
                     <span className="text-[var(--acid)]">{stage.number}</span>{" "}
                     {stage.label}
@@ -251,10 +254,11 @@ export default function AboutSection() {
         ].map((stat, idx) => (
           <div
             key={stat.value}
-            className={`flex items-baseline gap-[17px] px-[3vw] py-10 max-[900px]:flex-col max-[900px]:gap-2 max-[900px]:border-r-0 max-[900px]:px-0 max-[900px]:py-7 ${idx < 2
+            className={`flex items-baseline gap-[17px] px-[3vw] py-10 max-[900px]:flex-col max-[900px]:gap-2 max-[900px]:border-r-0 max-[900px]:px-0 max-[900px]:py-7 ${
+              idx < 2
                 ? "border-r border-[var(--line)] max-[900px]:border-b max-[900px]:border-[var(--line)]"
                 : ""
-              }`}
+            }`}
           >
             <strong className="max-w-[70%] font-[family-name:var(--display)] text-[clamp(25px,2.7vw,43px)] leading-[0.95] tracking-[-0.06em] max-[560px]:max-w-none">
               {stat.value}

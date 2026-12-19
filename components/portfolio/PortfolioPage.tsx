@@ -272,7 +272,7 @@ export default function PortfolioPage({
               <PillButton href="#work" filled>
                 View my work
               </PillButton>
-              <PillButton href={RESUME_URL}>Download resume</PillButton>
+              <PillButton href={RESUME_URL}>Request resume</PillButton>
             </div>
           </div>
           <a
