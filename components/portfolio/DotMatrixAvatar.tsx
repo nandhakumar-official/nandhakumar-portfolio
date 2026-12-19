@@ -170,11 +170,13 @@ function resetCircleToRest(el: SVGCircleElement, dot: ParsedDot) {
 
 type DotMatrixAvatarProps = {
   size?: "sm" | "lg";
+  bordered?: boolean;
   className?: string;
 };
 
 export default function DotMatrixAvatar({
   size = "lg",
+  bordered = true,
   className = "",
 }: DotMatrixAvatarProps) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -397,11 +399,23 @@ export default function DotMatrixAvatar({
       onPointerLeave={handlePointerLeave}
       onPointerCancel={handlePointerLeave}
       style={size === "lg" ? { aspectRatio: `${WIDTH} / ${HEIGHT}` } : undefined}
-      className={`relative select-none overflow-hidden border transition-colors duration-300 ${
+      className={`relative select-none overflow-hidden transition-colors duration-300 ${
         size === "sm"
-          ? "h-[104px] w-[95px] rounded-xl bg-[var(--soft)] p-1 group-hover:border-[var(--acid)]/60 max-[560px]:h-[92px] max-[560px]:w-[84px]"
-          : "w-full rounded-2xl bg-[var(--soft)] p-3 sm:p-4"
-      } ${hovered ? "border-[var(--acid)]/60" : "border-[var(--line)]"} ${className}`}
+          ? `h-[104px] w-[95px] rounded-xl max-[560px]:h-[92px] max-[560px]:w-[84px] ${
+              bordered ? "bg-[var(--soft)] p-1" : "bg-transparent p-0"
+            }`
+          : `w-full rounded-2xl ${
+              bordered ? "bg-[var(--soft)] p-3 sm:p-4" : "bg-transparent p-0"
+            }`
+      } ${
+        bordered
+          ? `border ${
+              hovered
+                ? "border-[var(--acid)]/60"
+                : "border-[var(--line)] group-hover:border-[var(--acid)]/60"
+            }`
+          : "border-0"
+      } ${className}`}
       aria-label="Halftone dot-matrix portrait of Nandhakumar"
       role="img"
     >

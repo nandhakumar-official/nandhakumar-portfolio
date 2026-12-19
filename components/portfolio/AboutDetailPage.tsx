@@ -46,7 +46,7 @@ function ExperienceCard({ entry }: { entry: ExperienceEntry }) {
             {entry.highlights.map((item) => (
               <li
                 key={item}
-                className="relative pl-5 text-[14px] leading-[1.7] text-[var(--muted)]"
+                className="relative pl-5 text-[14.5px] leading-[1.72] text-[#43403a]"
               >
                 <span
                   aria-hidden="true"
@@ -126,11 +126,17 @@ export default function AboutDetailPage() {
                   design to deployment.
                 </em>
               </h1>
-              <p className="mb-0 mt-7 max-w-[580px] text-[15.5px] leading-[1.75] text-[var(--muted)]">
-                I’m a Frontend and Full Stack Developer with 3 years of
-                experience building production healthcare SaaS products — turning
-                complex operational requirements into fast, accessible
-                interfaces backed by reliable MERN systems.
+              <p className="mb-0 mt-7 max-w-[580px] text-[16px] leading-[1.78] tracking-[-0.005em] text-[#43403a] [text-wrap:pretty]">
+                I’m a{" "}
+                <strong className="font-semibold text-[var(--ink)]">
+                  Frontend and Full Stack Developer
+                </strong>{" "}
+                with 3 years of experience building production{" "}
+                <strong className="font-semibold text-[var(--ink)]">
+                  healthcare SaaS
+                </strong>{" "}
+                products — turning complex operational requirements into fast,
+                accessible interfaces backed by reliable MERN systems.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">

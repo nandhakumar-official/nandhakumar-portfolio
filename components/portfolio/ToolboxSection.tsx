@@ -54,7 +54,7 @@ export default function ToolboxSection({
               </em>
             </h2>
           </div>
-          <p className="mb-2 mt-0 max-w-[380px] text-[14px] leading-[1.7] text-[var(--muted)]">
+          <p className="mb-2 mt-0 max-w-[380px] text-[15px] leading-[1.75] text-[#45423c] [text-wrap:pretty]">
             I choose tools to solve problems, build reliable products and bring
             ideas to life. Select any technology below to see how I apply it.
           </p>

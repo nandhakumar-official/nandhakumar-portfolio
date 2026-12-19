@@ -96,7 +96,7 @@ export default function ServicesSection({
             <br />
             <em className="font-normal text-[var(--acid)]">interface.</em>
           </h2>
-          <p className="mb-0 mt-7 max-w-[540px] text-[14px] leading-[1.7] text-[#aaa6a0] max-[900px]:mt-5">
+          <p className="mb-0 mt-7 max-w-[540px] text-[15px] leading-[1.75] text-[#c8c3ba] [text-wrap:pretty] max-[900px]:mt-5">
             Good products need more than good-looking screens. They need
             thoughtful engineering behind every interaction.
           </p>
@@ -142,7 +142,7 @@ export default function ServicesSection({
               <h3 className="mb-4 mt-0 font-[family-name:var(--display)] text-[clamp(26px,3vw,44px)] font-medium leading-[1.04] tracking-[-0.05em]">
                 {service.title}
               </h3>
-              <p className="m-0 max-w-[360px] text-[13px] leading-[1.75] text-[#aaa6a0]">
+              <p className="m-0 max-w-[360px] text-[13.5px] leading-[1.78] text-[#c4bfb6]">
                 {service.text}
               </p>
 

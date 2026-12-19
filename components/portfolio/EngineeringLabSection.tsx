@@ -5,7 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { LAB_DEMOS, type LabDemo, type LabNode } from "@/data/portfolio";
 import SectionLabel from "./SectionLabel";
 
+type ViewMode = "client" | "developer";
+
 export default function EngineeringLabSection() {
+  const [viewMode, setViewMode] = useState<ViewMode>("client");
   const [activeDemoId, setActiveDemoId] = useState<string>(LAB_DEMOS[0].id);
   const [selectedNodeId, setSelectedNodeId] = useState<string>(
     LAB_DEMOS[0].nodes[0].id
@@ -13,11 +16,20 @@ export default function EngineeringLabSection() {
   const [simulating, setSimulating] = useState(false);
   const [simStep, setSimStep] = useState<number>(0);
 
+  const isClient = viewMode === "client";
+
   const demo: LabDemo =
     LAB_DEMOS.find((d) => d.id === activeDemoId) ?? LAB_DEMOS[0];
 
   const activeNode: LabNode =
     demo.nodes.find((n) => n.id === selectedNodeId) ?? demo.nodes[0];
+
+  const activeStepIndex = demo.flowSequence.indexOf(activeNode.id);
+  const displayStepNumber =
+    activeStepIndex >= 0
+      ? String(activeStepIndex + 1).padStart(2, "0")
+      : "01";
+  const totalSteps = String(demo.flowSequence.length).padStart(2, "0");
 
   const handleSelectDemo = (nextDemo: LabDemo) => {
     setSimulating(false);
@@ -41,7 +53,7 @@ export default function EngineeringLabSection() {
         setSelectedNodeId(demo.flowSequence[next]);
         return next;
       });
-    }, 900);
+    }, 1800);
 
     return () => window.clearInterval(timer);
   }, [simulating, demo.flowSequence]);
@@ -95,14 +107,23 @@ export default function EngineeringLabSection() {
             <br />
             <em className="font-normal text-[var(--acid)]">architecture.</em>
           </h2>
-          <p className="mb-0 mt-7 max-w-[540px] text-[14px] leading-[1.7] text-[#aaa6a0]">
-            Click any node or simulate the request flow to explore how frontend
-            interfaces, APIs, databases, and external services connect.
+          <p className="mb-0 mt-7 max-w-[590px] text-[15.5px] leading-[1.78] text-[#d6d1c8] [text-wrap:pretty]">
+            Great software feels effortless on screen because dozens of quiet
+            checks run behind it. Pick a scenario below and click any step—or
+            switch between{" "}
+            <span className="font-medium text-[var(--white)]">
+              Simple (Client)
+            </span>{" "}
+            and{" "}
+            <span className="font-medium text-[var(--white)]">
+              Technical (Dev)
+            </span>{" "}
+            views—to see how every piece fits together.
           </p>
         </div>
       </div>
 
-      {/* Interactive Demo Tabs */}
+      {/* Interactive Demo Tabs + Audience Lens & Flow Controls */}
       <div
         className="mb-7 flex flex-wrap items-center justify-between gap-4"
         data-reveal
@@ -124,24 +145,57 @@ export default function EngineeringLabSection() {
                 className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-[11px] font-[family-name:var(--mono)] text-[10px] uppercase tracking-[0.06em] transition-colors duration-200 ${
                   isActive
                     ? "border-[var(--white)] bg-[var(--white)] text-[var(--ink)]"
-                    : "border-white/20 bg-transparent text-[#d6d1c8]"
+                    : "border-white/20 bg-transparent text-[#d6d1c8] hover:border-white/45"
                 }`}
               >
                 <span className="text-[var(--acid)]">{item.number}</span>
-                <strong className="font-normal">{item.title}</strong>
+                <strong className="font-normal">
+                  {isClient ? item.clientTitle : item.title}
+                </strong>
               </button>
             );
           })}
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="inline-flex rounded-full border border-white/25 bg-white/[0.03] p-0.5"
+            role="group"
+            aria-label="Choose explanation view"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode("client")}
+              aria-pressed={isClient}
+              className={`rounded-full px-3.5 py-2 font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.08em] transition-colors ${
+                isClient
+                  ? "bg-[var(--white)] text-[var(--ink)]"
+                  : "bg-transparent text-[#c8c3ba] hover:text-[var(--white)]"
+              }`}
+            >
+              Simple · Client
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("developer")}
+              aria-pressed={!isClient}
+              className={`rounded-full px-3.5 py-2 font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.08em] transition-colors ${
+                !isClient
+                  ? "bg-[var(--acid)] text-[var(--white)]"
+                  : "bg-transparent text-[#c8c3ba] hover:text-[var(--white)]"
+              }`}
+            >
+              Technical · Dev
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={toggleSimulation}
-            className={`inline-flex items-center gap-2 rounded-full border px-[15px] py-2.5 font-[family-name:var(--mono)] text-[9.5px] uppercase tracking-[0.08em] text-[var(--white)] ${
+            className={`inline-flex items-center gap-2 rounded-full border px-[15px] py-2.5 font-[family-name:var(--mono)] text-[9.5px] uppercase tracking-[0.08em] text-[var(--white)] transition-colors ${
               simulating
                 ? "border-[var(--acid)] bg-[var(--acid)]"
-                : "border-white/28 bg-transparent"
+                : "border-white/28 bg-transparent hover:border-white/55"
             }`}
           >
             <i
@@ -155,7 +209,7 @@ export default function EngineeringLabSection() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 rounded-full border border-white/28 bg-transparent px-[15px] py-2.5 font-[family-name:var(--mono)] text-[9.5px] uppercase tracking-[0.08em] text-[var(--white)]"
+            className="inline-flex items-center gap-2 rounded-full border border-white/28 bg-transparent px-[15px] py-2.5 font-[family-name:var(--mono)] text-[9.5px] uppercase tracking-[0.08em] text-[var(--white)] transition-colors hover:border-white/55"
           >
             Reset
           </button>
@@ -164,20 +218,33 @@ export default function EngineeringLabSection() {
 
       {/* Main Interactive Architecture Workspace */}
       <div
-        className="grid grid-cols-[1.55fr_0.75fr] border border-white/[0.18] max-[900px]:grid-cols-1"
+        className="grid grid-cols-[1.45fr_0.85fr] border border-white/[0.18] max-[960px]:grid-cols-1"
         data-reveal
       >
-        <div className="border-r border-white/[0.18] p-[22px] max-[900px]:border-b max-[900px]:border-r-0 max-[560px]:p-4">
-          <div className="mb-[18px] flex flex-wrap justify-between gap-2.5 font-[family-name:var(--mono)] text-[9.5px] tracking-[0.06em] text-[#aaa6a0]">
-            <span>{demo.subtitle}</span>
-            <span className="text-[var(--acid)]">ILLUSTRATIVE DEMO</span>
+        <div className="border-r border-white/[0.18] p-[22px] max-[960px]:border-b max-[960px]:border-r-0 max-[560px]:p-4">
+          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5 font-[family-name:var(--mono)] text-[9.5px] tracking-[0.06em] text-[#c8c3ba]">
+            <span>{isClient ? demo.clientSubtitle : demo.subtitle}</span>
+            <span className="text-[var(--acid)]">
+              {isClient ? "CLIENT-FRIENDLY VIEW" : "DEVELOPER ARCHITECTURE"}
+            </span>
+          </div>
+
+          {/* Everyday Context Strip */}
+          <div className="mb-4 flex items-start gap-2.5 border border-white/12 bg-white/[0.03] px-3.5 py-2.5">
+            <span
+              aria-hidden="true"
+              className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--acid)]"
+            />
+            <p className="m-0 text-[13px] leading-[1.6] text-[#e7e3da]">
+              {demo.realWorldExample}
+            </p>
           </div>
 
           {/* Desktop / Tablet Interactive SVG + Node Stage */}
           <div
             className="relative aspect-[800/320] w-full border border-white/10 bg-white/[0.02] max-[680px]:hidden"
             role="region"
-            aria-label={demo.title}
+            aria-label={isClient ? demo.clientTitle : demo.title}
           >
             <svg
               viewBox="0 0 800 320"
@@ -210,6 +277,9 @@ export default function EngineeringLabSection() {
                 const midX = (from.x + to.x) / 2;
                 const midY = (from.y + to.y) / 2;
                 const pathD = `M ${from.x} ${from.y} C ${midX} ${from.y}, ${midX} ${to.y}, ${to.x} ${to.y}`;
+                const edgeText = isClient
+                  ? (edge.clientLabel ?? edge.label)
+                  : edge.label;
 
                 return (
                   <g key={edge.id}>
@@ -236,16 +306,16 @@ export default function EngineeringLabSection() {
                         }}
                       />
                     )}
-                    {edge.label && (
+                    {edgeText && (
                       <text
                         x={midX}
                         y={midY - 10}
                         textAnchor="middle"
-                        fill={highlighted ? "#ff4d00" : "#8b8882"}
+                        fill={highlighted ? "#ff4d00" : "#a8a39a"}
                         fontSize="10"
                         fontFamily="var(--mono)"
                       >
-                        {edge.label}
+                        {edgeText}
                       </text>
                     )}
                   </g>
@@ -259,6 +329,10 @@ export default function EngineeringLabSection() {
               const flowIndex = demo.flowSequence.indexOf(node.id);
               const isSimActive = simulating && simStep === flowIndex;
               const isActiveOrPulse = isSelected || isSimActive;
+              const stepTag =
+                flowIndex >= 0
+                  ? String(flowIndex + 1).padStart(2, "0")
+                  : undefined;
 
               return (
                 <button
@@ -273,23 +347,24 @@ export default function EngineeringLabSection() {
                     top: `${(node.y / 320) * 100}%`,
                   }}
                   aria-pressed={isSelected}
-                  className={`absolute grid min-w-[118px] -translate-x-1/2 -translate-y-1/2 gap-[3px] border px-[13px] py-2.5 text-left text-[var(--white)] transition-all duration-200 ${
+                  className={`absolute grid min-w-[122px] -translate-x-1/2 -translate-y-1/2 gap-[3px] border px-[13px] py-2.5 text-left text-[var(--white)] transition-all duration-200 ${
                     isActiveOrPulse
                       ? "border-[var(--acid)] bg-[var(--acid)] opacity-100"
                       : isConnected
                         ? "border-[rgba(255,77,0,0.65)] bg-[#181818] opacity-100"
-                        : "border-white/28 bg-[#181818] opacity-55"
+                        : "border-white/28 bg-[#181818] opacity-60 hover:opacity-90"
                   }`}
                 >
                   <span
                     className={`font-[family-name:var(--mono)] text-[7.5px] uppercase tracking-[0.08em] ${
-                      isActiveOrPulse ? "text-white/85" : "text-[#aaa6a0]"
+                      isActiveOrPulse ? "text-white/90" : "text-[#b6b1a8]"
                     }`}
                   >
-                    {node.sublabel}
+                    {stepTag ? `${stepTag} · ` : ""}
+                    {isClient ? node.clientSublabel : node.sublabel}
                   </span>
                   <strong className="font-[family-name:var(--display)] text-[13px] font-medium">
-                    {node.label}
+                    {isClient ? node.clientLabel : node.label}
                   </strong>
                 </button>
               );
@@ -300,6 +375,7 @@ export default function EngineeringLabSection() {
           <div className="hidden gap-2 max-[680px]:grid">
             {demo.nodes.map((node, idx) => {
               const isSelected = node.id === activeNode.id;
+              const stepTag = String(idx + 1).padStart(2, "0");
               return (
                 <div key={node.id} className="grid justify-items-center gap-1.5">
                   <button
@@ -317,13 +393,14 @@ export default function EngineeringLabSection() {
                   >
                     <span
                       className={`font-[family-name:var(--mono)] text-[8px] uppercase ${
-                        isSelected ? "text-white/85" : "text-[#aaa6a0]"
+                        isSelected ? "text-white/90" : "text-[#b6b1a8]"
                       }`}
                     >
-                      {node.sublabel}
+                      {stepTag} ·{" "}
+                      {isClient ? node.clientSublabel : node.sublabel}
                     </span>
                     <strong className="font-[family-name:var(--display)] text-[15px] font-medium">
-                      {node.label}
+                      {isClient ? node.clientLabel : node.label}
                     </strong>
                   </button>
                   {idx < demo.nodes.length - 1 && (
@@ -340,42 +417,107 @@ export default function EngineeringLabSection() {
           </div>
         </div>
 
-        {/* Right: Selected Component Inspector */}
-        <aside className="flex flex-col justify-center p-7 max-[560px]:p-4" aria-live="polite">
+        {/* Right: Dual-Audience Component Inspector */}
+        <aside
+          className="flex flex-col justify-center p-7 max-[560px]:p-4"
+          aria-live="polite"
+        >
           <AnimatePresence mode="wait">
             <motion.div
-              key={`${demo.id}-${activeNode.id}`}
+              key={`${demo.id}-${activeNode.id}-${viewMode}`}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
             >
-              <div className="mb-3.5 flex justify-between gap-3 font-[family-name:var(--mono)] text-[8.5px] uppercase tracking-[0.08em] text-[var(--acid)]">
-                <span>NODE INSPECTOR</span>
-                <span>{activeNode.role}</span>
+              <div className="mb-3 flex flex-wrap justify-between gap-2 font-[family-name:var(--mono)] text-[8.5px] uppercase tracking-[0.09em] text-[var(--acid)]">
+                <span>
+                  STEP {displayStepNumber} / {totalSteps}
+                </span>
+                <span>{isClient ? activeNode.clientRole : activeNode.role}</span>
               </div>
-              <h3 className="mb-1.5 mt-0 font-[family-name:var(--display)] text-[30px] font-medium tracking-[-0.04em] max-[560px]:text-[24px]">
-                {activeNode.label}
+
+              <h3 className="mb-1 mt-0 font-[family-name:var(--display)] text-[28px] font-medium leading-[1.08] tracking-[-0.04em] max-[560px]:text-[24px]">
+                {isClient ? activeNode.clientLabel : activeNode.label}
               </h3>
-              <p className="mb-[18px] mt-0 font-[family-name:var(--mono)] text-[10px] text-[#aaa6a0]">
-                {activeNode.sublabel}
-              </p>
-              <p className="mb-[22px] mt-0 text-[13.5px] leading-[1.7] text-[#e7e3da]">
-                {activeNode.explanation}
+
+              <p className="mb-4 mt-0 font-[family-name:var(--mono)] text-[10px] text-[#b6b1a8]">
+                {isClient
+                  ? `${activeNode.clientSublabel} · ${activeNode.label} (${activeNode.sublabel})`
+                  : `${activeNode.sublabel} · ${activeNode.clientLabel}`}
               </p>
 
-              <div className="grid gap-1.5 border-b border-t border-white/[0.14] py-3.5">
-                <span className="font-[family-name:var(--mono)] text-[8px] uppercase tracking-[0.09em] text-[#8b8882]">
-                  Data flow
-                </span>
-                <strong className="font-[family-name:var(--mono)] text-[11px] font-normal">
-                  {activeNode.io}
-                </strong>
-              </div>
+              {isClient ? (
+                <>
+                  <p className="mb-4 mt-0 text-[14.5px] leading-[1.72] text-[#f2efe8] [text-wrap:pretty]">
+                    {activeNode.clientExplanation}
+                  </p>
+
+                  <div className="mb-4 border-l-2 border-[var(--acid)] bg-white/[0.03] px-3.5 py-2.5">
+                    <span className="mb-1 block font-[family-name:var(--mono)] text-[8px] uppercase tracking-[0.09em] text-[var(--acid)]">
+                      Why this matters
+                    </span>
+                    <p className="m-0 text-[13px] leading-[1.6] text-[#e7e3da]">
+                      {activeNode.clientBenefit}
+                    </p>
+                  </div>
+
+                  <div className="mb-4 grid gap-1 border-b border-t border-white/[0.14] py-3">
+                    <span className="font-[family-name:var(--mono)] text-[8px] uppercase tracking-[0.09em] text-[#9b968e]">
+                      What happens here
+                    </span>
+                    <strong className="font-[family-name:var(--mono)] text-[11px] font-normal text-[#f2efe8]">
+                      {activeNode.clientIo}
+                    </strong>
+                  </div>
+
+                  <div className="border border-white/12 bg-white/[0.02] p-3.5">
+                    <div className="mb-1.5 flex items-center justify-between gap-2 font-[family-name:var(--mono)] text-[8px] uppercase tracking-[0.09em] text-[#b6b1a8]">
+                      <span>For Developers · Technical spec</span>
+                      <span className="text-[var(--acid)]">
+                        {activeNode.sublabel}
+                      </span>
+                    </div>
+                    <p className="mb-2 mt-0 text-[12.5px] leading-[1.6] text-[#c8c3ba]">
+                      {activeNode.explanation}
+                    </p>
+                    <p className="m-0 font-[family-name:var(--mono)] text-[10px] text-[#9b968e]">
+                      {activeNode.io}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="mb-4 mt-0 text-[14px] leading-[1.72] text-[#f2efe8] [text-wrap:pretty]">
+                    {activeNode.explanation}
+                  </p>
+
+                  <div className="mb-4 grid gap-1 border-b border-t border-white/[0.14] py-3">
+                    <span className="font-[family-name:var(--mono)] text-[8px] uppercase tracking-[0.09em] text-[#9b968e]">
+                      Data flow
+                    </span>
+                    <strong className="font-[family-name:var(--mono)] text-[11px] font-normal text-[#f2efe8]">
+                      {activeNode.io}
+                    </strong>
+                  </div>
+
+                  <div className="border border-white/12 bg-white/[0.02] p-3.5">
+                    <span className="mb-1.5 block font-[family-name:var(--mono)] text-[8px] uppercase tracking-[0.09em] text-[var(--acid)]">
+                      In plain English (For Clients)
+                    </span>
+                    <p className="mb-1.5 mt-0 text-[13px] leading-[1.6] text-[#e7e3da]">
+                      {activeNode.clientExplanation}
+                    </p>
+                    <p className="m-0 text-[12px] leading-[1.55] text-[#b6b1a8]">
+                      {activeNode.clientBenefit}
+                    </p>
+                  </div>
+                </>
+              )}
 
               <div className="mt-[18px] grid gap-2.5">
-                <span className="font-[family-name:var(--mono)] text-[8px] uppercase tracking-[0.09em] text-[#8b8882]">
-                  Connected to
+                <span className="font-[family-name:var(--mono)] text-[8px] uppercase tracking-[0.09em] text-[#9b968e]">
+                  {isClient ? "Next & connected steps" : "Connected to"}
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {activeNode.connections.map((connId) => {
@@ -391,7 +533,7 @@ export default function EngineeringLabSection() {
                         }}
                         className="rounded-full border border-white/24 bg-transparent px-[11px] py-1.5 font-[family-name:var(--mono)] text-[9px] text-[var(--white)] transition-colors hover:border-[var(--acid)] hover:text-[var(--acid)]"
                       >
-                        {target.label} →
+                        {isClient ? target.clientLabel : target.label} →
                       </button>
                     );
                   })}

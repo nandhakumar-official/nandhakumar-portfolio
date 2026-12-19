@@ -104,18 +104,16 @@ export default function AboutSection() {
                   className="group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 border-0 bg-transparent p-1.5"
                 >
                   <span
-                    className={`h-2.5 w-2.5 rounded-full border-[1.5px] transition-all duration-250 group-hover:scale-120 group-hover:border-[var(--acid)] group-hover:bg-[var(--acid)] ${
-                      isActive
+                    className={`h-2.5 w-2.5 rounded-full border-[1.5px] transition-all duration-250 group-hover:scale-120 group-hover:border-[var(--acid)] group-hover:bg-[var(--acid)] ${isActive
                         ? "scale-120 border-[var(--acid)] bg-[var(--acid)]"
                         : "border-[var(--ink)] bg-[var(--paper)]"
-                    }`}
+                      }`}
                   />
                   <span
-                    className={`whitespace-nowrap rounded-full border px-[7px] py-[3px] font-[family-name:var(--mono)] text-[8px] tracking-[0.08em] transition-colors duration-250 max-[560px]:px-1.5 max-[560px]:text-[7px] ${
-                      isActive
+                    className={`whitespace-nowrap rounded-full border px-[7px] py-[3px] font-[family-name:var(--mono)] text-[8px] tracking-[0.08em] transition-colors duration-250 max-[560px]:px-1.5 max-[560px]:text-[7px] ${isActive
                         ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--white)]"
                         : "border-[var(--line)] bg-[var(--paper)]"
-                    }`}
+                      }`}
                   >
                     <em className="not-italic text-[var(--acid)]">
                       {stage.number}
@@ -145,11 +143,10 @@ export default function AboutSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveIndex(index)}
-                    className={`rounded-full border px-[9px] py-[5px] font-[family-name:var(--mono)] text-[8px] tracking-[0.08em] transition-colors duration-200 ${
-                      isActive
+                    className={`rounded-full border px-[9px] py-[5px] font-[family-name:var(--mono)] text-[8px] tracking-[0.08em] transition-colors duration-200 ${isActive
                         ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--white)]"
                         : "border-[var(--line)] bg-transparent"
-                    }`}
+                      }`}
                   >
                     <span className="text-[var(--acid)]">{stage.number}</span>{" "}
                     {stage.label}
@@ -175,7 +172,7 @@ export default function AboutSection() {
                 <h3 className="mb-2 font-[family-name:var(--display)] text-[20px] font-medium tracking-[-0.03em]">
                   {activeStage.headline}
                 </h3>
-                <p className="m-0 text-[13px] leading-[1.7] text-[var(--muted)]">
+                <p className="m-0 text-[13.5px] leading-[1.72] text-[#45423c]">
                   {activeStage.summary}
                 </p>
               </motion.div>
@@ -195,24 +192,50 @@ export default function AboutSection() {
               Engineer by craft.
             </em>
           </h2>
-          <div className="ml-auto mt-[54px] grid max-w-[540px] gap-7 text-[15px] leading-[1.8] text-[var(--muted)]">
-            <p className="m-0">
-              I enjoy the space where logic meets creativity. Turning
-              complicated requirements into simple experiences, connecting ideas
-              through technology and building applications that solve real
-              problems.
+          <div className="ml-auto mt-[52px] grid max-w-[580px] gap-6 border-l border-[var(--line)] pl-7 max-[900px]:ml-0 max-[900px]:mt-10 max-[900px]:pl-5">
+            <p className="m-0 font-[family-name:var(--display)] text-[clamp(18px,1.5vw,21.5px)] font-normal leading-[1.54] tracking-[-0.02em] text-[var(--ink)] [text-wrap:pretty]">
+              I enjoy the space where{" "}
+              <span className="font-medium">logic meets creativity</span> —
+              turning complicated requirements into{" "}
+              <span className="underline decoration-[var(--acid)] decoration-[1.5px] underline-offset-[5px]">
+                simple experiences
+              </span>
+              , connecting ideas through technology and building applications that
+              solve real problems.
             </p>
-            <p className="m-0">
-              Over the past 3 years, I’ve worked on production healthcare SaaS
+            <p className="m-0 font-[family-name:var(--body)] text-[15.5px] font-normal leading-[1.82] tracking-[-0.005em] text-[#43403a] [text-wrap:pretty]">
+              Over the past{" "}
+              <strong className="font-semibold text-[var(--ink)]">
+                3 years
+              </strong>
+              , I’ve worked on production{" "}
+              <strong className="font-semibold text-[var(--ink)]">
+                healthcare SaaS
+              </strong>{" "}
               applications, exploring everything from intuitive React interfaces
-              to secure backend systems. I believe great software should feel
-              effortless on the surface and be thoughtfully engineered
-              underneath.
+              to secure backend systems. I believe great software should feel{" "}
+              <span className="font-medium text-[var(--ink)]">
+                effortless on the surface
+              </span>{" "}
+              and be{" "}
+              <span className="font-medium text-[var(--ink)]">
+                thoughtfully engineered underneath
+              </span>
+              .
             </p>
-            <p className="m-0 text-[12px] text-[var(--ink)]">
-              Based in Tamil Nadu, India. Always curious about better ways to
-              design, build and improve digital products.
-            </p>
+            <div className="mt-1 flex items-start gap-3 border-t border-[var(--line)] pt-5">
+              <span
+                aria-hidden="true"
+                className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--acid)]"
+              />
+              <p className="m-0 text-[13.5px] leading-[1.68] text-[#43403a]">
+                <span className="font-[family-name:var(--mono)] text-[10px] uppercase tracking-[0.09em] text-[var(--ink)]">
+                  Based in Tamil Nadu, India
+                </span>{" "}
+                — Always curious about better ways to design, build and improve
+                digital products.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -228,11 +251,10 @@ export default function AboutSection() {
         ].map((stat, idx) => (
           <div
             key={stat.value}
-            className={`flex items-baseline gap-[17px] px-[3vw] py-10 max-[900px]:flex-col max-[900px]:gap-2 max-[900px]:border-r-0 max-[900px]:px-0 max-[900px]:py-7 ${
-              idx < 2
+            className={`flex items-baseline gap-[17px] px-[3vw] py-10 max-[900px]:flex-col max-[900px]:gap-2 max-[900px]:border-r-0 max-[900px]:px-0 max-[900px]:py-7 ${idx < 2
                 ? "border-r border-[var(--line)] max-[900px]:border-b max-[900px]:border-[var(--line)]"
                 : ""
-            }`}
+              }`}
           >
             <strong className="max-w-[70%] font-[family-name:var(--display)] text-[clamp(25px,2.7vw,43px)] leading-[0.95] tracking-[-0.06em] max-[560px]:max-w-none">
               {stat.value}
@@ -243,24 +265,31 @@ export default function AboutSection() {
           </div>
         ))}
       </div>
-      <p className="mb-0 mt-[25px] font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.06em]">
+      {/* <p className="mb-0 mt-[25px] font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.06em]">
         B.E. Computer Science &amp; Engineering{" "}
         <span className="ml-5 text-[var(--muted)] max-[560px]:ml-0 max-[560px]:mt-2 max-[560px]:block max-[560px]:leading-[1.6]">
           Nandha College of Technology, Erode · Anna University · 2016–2020
         </span>
-      </p>
+      </p> */}
 
       {/* Dot-Matrix Avatar + Deep-Dive /about Link */}
       <Link
         href="/about"
         data-reveal
-        className="group mt-10 flex flex-wrap items-center justify-between gap-6 border border-[var(--line)] bg-[var(--soft)]/55 p-5 transition-colors duration-300 hover:border-[var(--ink)] hover:bg-[var(--soft)] sm:p-7"
+        className="group relative mt-10 flex flex-wrap items-center justify-between gap-6 rounded-2xl border-[1.5px] border-[rgba(17,17,17,0.22)] bg-[linear-gradient(135deg,rgba(231,227,218,0.72),rgba(255,253,247,0.72))] p-5 shadow-[4px_4px_0_0_rgba(17,17,17,0.08)] transition-all duration-300 hover:-translate-x-[1px] hover:-translate-y-[2px] hover:border-[var(--ink)] hover:bg-[var(--soft)]/90 hover:shadow-[5px_5px_0_0_var(--acid)] focus-visible:border-[var(--ink)] sm:p-7 sm:shadow-[6px_6px_0_0_rgba(17,17,17,0.08)] sm:hover:shadow-[8px_8px_0_0_var(--acid)]"
       >
-        <div className="flex min-w-0 items-center gap-5 max-[560px]:items-start max-[560px]:gap-4">
-          <DotMatrixAvatar
-            size="sm"
-            className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5"
-          />
+        <div className="flex min-w-0 items-center gap-6 max-[560px]:items-start max-[560px]:gap-4">
+          <div className="relative shrink-0 sm:border-r sm:border-[var(--line)] sm:pr-6">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_45%_45%,rgba(255,77,0,0.11),transparent_70%)] opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+            />
+            <DotMatrixAvatar
+              size="sm"
+              bordered={false}
+              className="relative transition-transform duration-300 group-hover:-translate-y-0.5"
+            />
+          </div>
           <div className="min-w-0">
             <span className="inline-flex items-center gap-2 font-[family-name:var(--mono)] text-[9px] uppercase tracking-[0.12em] text-[var(--acid)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--acid)]" />
@@ -269,7 +298,7 @@ export default function AboutSection() {
             <h3 className="mb-0 mt-1.5 font-[family-name:var(--display)] text-[clamp(22px,2.5vw,32px)] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--ink)]">
               Know more about my journey, work &amp; education
             </h3>
-            <p className="mb-0 mt-1.5 max-w-[560px] text-[13px] leading-[1.6] text-[var(--muted)]">
+            <p className="mb-0 mt-1.5 max-w-[560px] text-[13.5px] leading-[1.65] text-[#45423c]">
               From production healthcare SaaS to where my engineering journey
               started — step inside for the complete timeline and background.
             </p>

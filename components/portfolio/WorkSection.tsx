@@ -90,7 +90,7 @@ export default function WorkSection({
           <br />
           <em className="font-normal text-[var(--acid)]">Designed to matter.</em>
         </h2>
-        <p className="col-start-2 -mt-[18px] ml-auto mb-0 max-w-[480px] text-[14px] leading-[1.7] text-[var(--muted)] max-[900px]:col-start-1 max-[900px]:m-0">
+        <p className="col-start-2 -mt-[18px] ml-auto mb-0 max-w-[480px] text-[15px] leading-[1.75] text-[#45423c] [text-wrap:pretty] max-[900px]:col-start-1 max-[900px]:m-0">
           A collection of ideas, applications and digital experiences shaped
           through code, curiosity and problem-solving.
         </p>
@@ -148,7 +148,7 @@ export default function WorkSection({
                 <h3 className="mb-6 mt-[18px] [overflow-wrap:anywhere] font-[family-name:var(--display)] text-[clamp(54px,7vw,106px)] font-medium leading-[0.9] tracking-[-0.07em] max-[900px]:text-[clamp(36px,10vw,64px)]">
                   {project.title}
                 </h3>
-                <p className="max-w-[430px] text-[14px] leading-[1.8] text-[var(--muted)]">
+                <p className="max-w-[450px] text-[15px] leading-[1.8] tracking-[-0.005em] text-[#45423c] [text-wrap:pretty]">
                   {project.summary}
                 </p>
                 <div className="mt-[22px]">
