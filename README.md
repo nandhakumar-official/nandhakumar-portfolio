@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nandhakumar Chinnasami — Portfolio
+
+Personal portfolio website of **Nandhakumar Chinnasami**, Full Stack Developer (MERN, React, TypeScript, Next.js) based in Tamil Nadu, India.
+
+## Overview
+
+- **Routes**:
+  - `/` — Main editorial portfolio featuring an interactive Three.js hero, philosophy orbit, capabilities, interactive project case studies, dual-lens (Client & Developer) Engineering Lab, process breakdown, filterable toolbox, and Web3Forms contact workflow.
+  - `/about` — Full career profile covering work experience at Siddha AI, full-stack internship at SAN Technovation, education, and languages.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **Styling & Typography**: Tailwind CSS v4, Space Grotesk, Manrope, DM Mono
+- **Motion & 3D**: GSAP (`ScrollTrigger`, `ScrambleTextPlugin`), Framer Motion, Three.js
+- **Contact Delivery**: Web3Forms (`NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`)
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Configure environment variables by copying `.env.example` to `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   cp .env.example .env.local
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   Add your Web3Forms key to `.env.local`:
 
-## Learn More
+   ```env
+   NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_access_key_here
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. Start the development server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `npm run dev` — Start local development server
+- `npm run build` — Create production build
+- `npm run start` — Start production server
+- `npm run lint` — Run ESLint
+- `npx tsc --noEmit` — Run TypeScript typecheck
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+**Nandhakumar Chinnasami**
+
+- GitHub: [github.com/nandhakumar-official](https://github.com/nandhakumar-official)
+- LinkedIn: [linkedin.com/in/nandhakumar-chinnasami](https://www.linkedin.com/in/nandhakumar-chinnasami/)
+- Email: `nandhakumarchinnasami@gmail.com`

@@ -24,9 +24,22 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nandhakumar — Full Stack Developer",
+  title: "Nandhakumar Chinnasami — Full Stack Developer",
   description:
     "Nandhakumar Chinnasami is a full stack developer building thoughtful digital products and production healthcare SaaS experiences.",
+  authors: [
+    {
+      name: "Nandhakumar Chinnasami",
+      url: "https://github.com/nandhakumar-official",
+    },
+  ],
+  creator: "Nandhakumar Chinnasami",
+  openGraph: {
+    title: "Nandhakumar Chinnasami — Full Stack Developer",
+    description:
+      "Full stack developer building thoughtful digital products and production healthcare SaaS experiences.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
