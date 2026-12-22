@@ -154,6 +154,14 @@ export default function AboutDetailPage() {
                   Start a conversation
                   <ArrowIcon className="w-[16px] -rotate-45" />
                 </Link>
+                <a
+                  href="/Nandhakumar_Fullstack_Developer_Resume.pdf"
+                  download="Nandhakumar_Fullstack_Developer_Resume.pdf"
+                  className="inline-flex items-center gap-3 rounded-full border border-[var(--ink)] px-5 py-3 font-[family-name:var(--mono)] text-[9.5px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors hover:border-[var(--acid)] hover:bg-[var(--acid)] hover:text-[var(--white)]"
+                >
+                  Download resume
+                  <ArrowIcon className="w-[16px] rotate-90" />
+                </a>
               </div>
             </motion.div>
 

@@ -19,7 +19,8 @@ import WorkSection from "./WorkSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const RESUME_URL = "#contact";
+const RESUME_URL = "/Nandhakumar_Fullstack_Developer_Resume.pdf";
+const RESUME_FILENAME = "Nandhakumar_Fullstack_Developer_Resume.pdf";
 
 function PillButton({
   children,
@@ -32,7 +33,7 @@ function PillButton({
   children: React.ReactNode;
   href: string;
   filled?: boolean;
-  download?: boolean;
+  download?: boolean | string;
   darkOutline?: boolean;
   external?: boolean;
 }) {
@@ -46,12 +47,18 @@ function PillButton({
             : "border-current"
       }`}
       href={href}
-      download={download || undefined}
+      download={download === true ? "" : download || undefined}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
     >
       {children}
-      <ArrowIcon className="w-[18px] -rotate-45 transition-transform duration-250 group-hover:translate-x-[3px]" />
+      <ArrowIcon
+        className={`w-[18px] transition-transform duration-250 ${
+          download
+            ? "rotate-90 group-hover:translate-y-[2px]"
+            : "-rotate-45 group-hover:translate-x-[3px]"
+        }`}
+      />
     </a>
   );
 }
@@ -272,7 +279,9 @@ export default function PortfolioPage({
               <PillButton href="#work" filled>
                 View my work
               </PillButton>
-              <PillButton href={RESUME_URL}>Request resume</PillButton>
+              <PillButton href={RESUME_URL} download={RESUME_FILENAME}>
+                Download resume
+              </PillButton>
             </div>
           </div>
           <a
