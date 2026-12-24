@@ -11,7 +11,7 @@ const VISUAL_BG: Record<ProjectCaseStudy["mockup"], string> = {
   healthcare: "bg-[#d9ff42] text-[var(--ink)]",
   travel: "bg-[#ff714b] text-[var(--ink)]",
   knowledge: "bg-[#bbb3ff] text-[var(--ink)]",
-  photography: "bg-[var(--ink)] text-[var(--white)]",
+  roadsense: "bg-[var(--ink)] text-[var(--white)]",
 };
 
 type WorkSectionProps = {
@@ -151,7 +151,7 @@ export default function WorkSection({
                 <p className="max-w-[450px] text-[15px] leading-[1.8] tracking-[-0.005em] text-[#45423c] [text-wrap:pretty]">
                   {project.summary}
                 </p>
-                <div className="mt-[22px]">
+                <div className="mt-[22px] flex flex-wrap items-center gap-6">
                   <button
                     type="button"
                     className="inline-flex items-center gap-3 border-0 border-b border-[var(--ink)] bg-transparent pb-1.5 font-[family-name:var(--mono)] text-[9.5px] uppercase tracking-[0.08em] transition-colors duration-200 hover:border-[var(--acid)] hover:text-[var(--acid)]"
@@ -160,6 +160,17 @@ export default function WorkSection({
                     <span>Read case study &amp; architecture</span>
                     <span>↗</span>
                   </button>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border-0 border-b border-[var(--acid)] pb-1.5 font-[family-name:var(--mono)] text-[9.5px] uppercase tracking-[0.08em] text-[var(--acid)] transition-opacity duration-200 hover:opacity-75"
+                    >
+                      <span>Visit live site</span>
+                      <span>↗</span>
+                    </a>
+                  )}
                 </div>
                 <div className="mt-[55px] flex items-center justify-between max-[560px]:items-end">
                   <div className="flex flex-wrap gap-[7px]">

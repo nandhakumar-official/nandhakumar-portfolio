@@ -58,11 +58,20 @@ const KNOWLEDGE_SAMPLES = [
   },
 ] as const;
 
-const PHOTO_STORIES = [
-  { label: "WEDDINGS · PEOPLE · STORIES", heading: "Moments,\nheld forever." },
-  { label: "EDITORIAL · PORTRAITS", heading: "Light,\nshaped quietly." },
-  { label: "CINEMA · WEDDING FILMS", heading: "Frames,\nin motion." },
-] as const;
+const ROADSENSE_SIMULATIONS = {
+  right: {
+    badge: "RIGHT WAY · LEFT-HAND RULE",
+    title: "Keep left. Overtake right.",
+    note: "Signal early, check mirrors, pass cleanly on the right, and return left.",
+  },
+  wrong: {
+    badge: "WRONG WAY · HAZARD",
+    title: "Blind left-side overtake.",
+    note: "Undertaking slow vehicles on the left risks blind-spot & shoulder collisions.",
+  },
+} as const;
+
+const ROADSENSE_LANGS = ["EN", "தமிழ்", "हिन्दी"] as const;
 
 export default function BrowserMockup({
   type,
@@ -80,7 +89,8 @@ export default function BrowserMockup({
   const [tokenValid, setTokenValid] = useState(true);
   const [reverseRoute, setReverseRoute] = useState(false);
   const [kbIndex, setKbIndex] = useState(0);
-  const [photoIndex, setPhotoIndex] = useState(0);
+  const [roadWay, setRoadWay] = useState<"right" | "wrong">("right");
+  const [roadLangIdx, setRoadLangIdx] = useState(0);
 
   const rotationClass = flat
     ? "rotate-0 w-full"
@@ -90,7 +100,7 @@ export default function BrowserMockup({
 
   const t = HEALTHCARE_I18N[hcLang];
   const kb = KNOWLEDGE_SAMPLES[kbIndex];
-  const photo = PHOTO_STORIES[photoIndex];
+  const road = ROADSENSE_SIMULATIONS[roadWay];
 
   return (
     <div
@@ -129,7 +139,9 @@ export default function BrowserMockup({
           <span className="ml-auto font-[family-name:var(--mono)] text-[6.5px] text-[var(--muted)]">
             {type === "healthcare"
               ? "client-domain/intake?token=•••"
-              : `nandha.build/${type}`}
+              : type === "roadsense"
+                ? "roadsenseindia.vercel.app"
+                : `nandha.build/${type}`}
           </span>
         )}
       </div>
@@ -388,47 +400,126 @@ export default function BrowserMockup({
         </div>
       )}
 
-      {/* 04 Nigazh Photography */}
-      {type === "photography" && (
-        <div className="photography-ui relative block min-h-[330px] text-[var(--white)] max-[900px]:min-h-[240px] max-[560px]:min-h-[180px]">
-          <nav className="flex justify-between px-[22px] py-[18px] font-[family-name:var(--mono)] text-[6px]">
-            <strong className="tracking-[0.2em]">NIGAZH</strong>
-            {interactive ? (
-              <div className="flex gap-2">
-                {["Stories", "Portraits", "Films"].map((tab, idx) => (
+      {/* 04 Road Sense India */}
+      {type === "roadsense" && (
+        <div className="block min-h-[330px] bg-[#111317] p-6 text-left text-stone-100 max-[900px]:min-h-[240px] max-[560px]:min-h-[180px] max-[560px]:p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-[family-name:var(--mono)] text-[7px] uppercase tracking-[0.12em] text-emerald-400">
+              ROAD SENSE INDIA · INDIA DRIVES ON THE LEFT
+            </span>
+            <div className="flex items-center gap-1">
+              {ROADSENSE_LANGS.map((langLabel, idx) =>
+                interactive ? (
                   <button
-                    key={tab}
+                    key={langLabel}
                     type="button"
-                    onClick={() => setPhotoIndex(idx)}
-                    className={`border-0 bg-transparent p-0 text-[7px] ${photoIndex === idx
-                        ? "text-[var(--acid)] underline"
-                        : "text-white/75"
-                      }`}
+                    onClick={() => setRoadLangIdx(idx)}
+                    className={`rounded border px-1.5 py-0.5 font-[family-name:var(--mono)] text-[6.5px] ${
+                      roadLangIdx === idx
+                        ? "border-emerald-400 bg-emerald-500/20 text-emerald-300"
+                        : "border-stone-700 text-stone-400"
+                    }`}
                   >
-                    {tab}
+                    {langLabel}
                   </button>
-                ))}
+                ) : (
+                  <span
+                    key={langLabel}
+                    className={`rounded border px-1.5 py-0.5 font-[family-name:var(--mono)] text-[6.5px] ${
+                      idx === 0
+                        ? "border-emerald-400/60 text-emerald-300"
+                        : "border-stone-800 text-stone-500"
+                    }`}
+                  >
+                    {langLabel}
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+
+          <h4 className="mb-3.5 mt-0 font-[family-name:var(--display)] text-[clamp(19px,2.2vw,28px)] leading-[1.1] tracking-[-0.04em] text-white">
+            {road.title}
+          </h4>
+
+          {/* Stylized Top-Down 2-Lane Indian Road Strip */}
+          <div className="relative mb-3.5 overflow-hidden rounded-lg border border-stone-700 bg-[#1c212b] px-4 py-4">
+            <div className="flex items-center justify-between font-[family-name:var(--mono)] text-[6.5px] uppercase tracking-[0.08em] text-stone-400">
+              <span>SLOW LANE · LEFT</span>
+              <span>OVERTAKE LANE · RIGHT</span>
+            </div>
+            <div className="my-2.5 border-t border-dashed border-amber-400/70" />
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded bg-stone-800 px-2 py-1 font-[family-name:var(--mono)] text-[7px] text-stone-200">
+                <i className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                Truck (Left)
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded px-2 py-1 font-[family-name:var(--mono)] text-[7px] ${
+                  roadWay === "right"
+                    ? "bg-emerald-500/20 text-emerald-300"
+                    : "bg-red-500/20 text-red-300"
+                }`}
+              >
+                <i
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    roadWay === "right" ? "bg-emerald-400" : "bg-red-400"
+                  }`}
+                />
+                {roadWay === "right"
+                  ? "Pass Right →"
+                  : "Blind Left Pass !"}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              className={`inline-flex items-center gap-2 rounded px-2.5 py-1.5 font-[family-name:var(--mono)] text-[6.5px] ${
+                roadWay === "right"
+                  ? "bg-emerald-500/15 text-emerald-300"
+                  : "bg-red-500/15 text-red-300"
+              }`}
+            >
+              <b>{roadWay === "right" ? "✓" : "!"}</b>
+              <span>{road.badge}</span>
+            </div>
+
+            {interactive ? (
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setRoadWay("right")}
+                  className={`rounded border px-2 py-1 font-[family-name:var(--mono)] text-[6.5px] uppercase ${
+                    roadWay === "right"
+                      ? "border-emerald-400 bg-emerald-500 text-stone-950"
+                      : "border-stone-700 text-stone-300"
+                  }`}
+                >
+                  Right Way
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRoadWay("wrong")}
+                  className={`rounded border px-2 py-1 font-[family-name:var(--mono)] text-[6.5px] uppercase ${
+                    roadWay === "wrong"
+                      ? "border-red-400 bg-red-500 text-white"
+                      : "border-stone-700 text-stone-300"
+                  }`}
+                >
+                  Wrong Way
+                </button>
               </div>
             ) : (
-              <span>Stories&nbsp;&nbsp; Films&nbsp;&nbsp; Contact</span>
+              <span className="font-[family-name:var(--mono)] text-[6.5px] uppercase tracking-[0.06em] text-stone-400">
+                9 MODULES · 40 SCENARIOS · 6 LANGS
+              </span>
             )}
-          </nav>
-          <div className="px-[35px] pb-5 pt-[42px] max-[560px]:p-[18px]">
-            <span className="font-[family-name:var(--mono)] text-[6px] tracking-[0.1em]">
-              {photo.label}
-            </span>
-            <h4 className="mb-6 mt-3.5 max-w-[340px] whitespace-pre-line font-[family-name:var(--display)] text-[clamp(34px,5vw,66px)] font-normal leading-none tracking-[-0.05em] max-[560px]:text-[24px]">
-              {photo.heading}
-            </h4>
-            <b className="font-[family-name:var(--mono)] text-[6px] tracking-[0.1em]">
-              VIEW STORIES ↗
-            </b>
           </div>
-          <div className="absolute bottom-5 right-5 flex gap-1.5">
-            <i className="h-[55px] w-[42px] border border-white/40 bg-[linear-gradient(145deg,#d5b39e,#503126)] max-[560px]:h-[35px] max-[560px]:w-[25px]" />
-            <i className="h-[55px] w-[42px] border border-white/40 bg-[linear-gradient(145deg,#73806c,#252a25)] max-[560px]:h-[35px] max-[560px]:w-[25px]" />
-            <i className="h-[55px] w-[42px] border border-white/40 bg-[linear-gradient(145deg,#c7a366,#4d321f)] max-[560px]:h-[35px] max-[560px]:w-[25px]" />
-          </div>
+
+          <p className="mb-0 mt-2.5 text-[10px] leading-[1.5] text-stone-300">
+            {road.note}
+          </p>
         </div>
       )}
     </div>

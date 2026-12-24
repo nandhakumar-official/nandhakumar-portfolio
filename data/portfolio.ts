@@ -110,7 +110,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     },
     relatedProjects: [
       { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
-      { title: "Nigazh Photography", anchor: "#project-nigazh" },
+      { title: "Road Sense India", anchor: "#project-road-sense-india" },
     ],
     schematicId: "frontend",
   },
@@ -184,7 +184,7 @@ export type ProjectCaseStudy = {
   summary: string;
   tags: string[];
   className: string;
-  mockup: "healthcare" | "travel" | "knowledge" | "photography";
+  mockup: "healthcare" | "travel" | "knowledge" | "roadsense";
   overview: string;
   impact: string;
   problem: string;
@@ -392,56 +392,65 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Upcoming project (launching soon); interactive preview and architecture walkthrough available on request.",
   },
   {
-    id: "project-nigazh",
-    slug: "nigazh",
+    id: "project-road-sense-india",
+    slug: "road-sense-india",
     number: "04",
     status: "LIVE",
-    type: "Freelance / Brand website",
-    scope: "Solo Freelance · Brand & Web",
-    title: "Nigazh Photography",
+    type: "EdTech / Civic Web App",
+    scope: "Solo Build · Interactive Web App",
+    title: "Road Sense India",
     summary:
-      "Giving visual stories a digital home. A cinematic website for an Indian wedding and event photography studio, bringing together brand identity, custom logo direction and an immersive photography gallery.",
-    tags: ["React", "Figma", "Responsive"],
-    className: "project-nigazh",
-    mockup: "photography",
+      "Making Indian traffic rules easy to picture. An interactive road-safety learning app with 40 animated driving scenarios across 9 modules—featuring top-down & driver front-view comparisons, Right Way vs. Wrong Way demos, quizzes, and 6 Indian languages.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "i18n"],
+    className: "project-roadsense",
+    mockup: "roadsense",
     overview:
-      "An editorial showcase crafted for Nigazh Photography to pair bespoke studio branding with distraction-free wedding storytelling.",
+      "Built around a clear mission—'Everybody needs to know road sense in an easy way'—Road Sense India turns dense Indian traffic rules into visual, interactive driving lessons across 6 languages.",
     impact:
-      "Gives the studio a distinct visual identity so couples can browse curated wedding stories comfortably on mobile and reach out easily.",
+      "Helps learners, riders, and drivers visually compare right vs. wrong road habits in real Indian scenarios—covering construction merges, ghat curves, emergency yielding, road signs, and state-wise civic road reporting.",
     problem:
-      "Off-the-shelf portfolio templates flatten emotional pacing and fail to communicate a studio’s distinct visual voice.",
+      "Written traffic rulebooks are tough to picture in real life—especially for Indian left-hand driving rules, un-signaled intersections, hill hairpins, and multi-language drivers.",
     targetUsers:
-      "Couples and families browsing wedding coverage, films, and booking inquiries.",
+      "Students, two-wheeler riders, new car drivers, and families across India learning in English, Tamil, Hindi, Malayalam, Kannada, or Telugu.",
     contribution:
-      "Led Figma brand direction, wordmark styling, responsive React build, and gallery layout pacing.",
+      "Designed and built the complete React + TypeScript app: 40 JSON-driven animated scenarios, synchronized top-down and driver front-view SVG canvases, 3-question quizzes, Road Signs guide, and Citizen Road Report directory.",
     solution:
-      "Designed a dark, warm-toned visual system with story-first typography, curated gallery strips, and direct studio inquiry routing.",
+      "Paired dual-perspective animated road scenes with a Right Way vs. Wrong Way switcher, live turn-signal & braking cues, progress tracking, and native-script translations across 6 Indian languages.",
     features: [
-      "Custom brand identity, wordmark & warm editorial palette",
-      "Story-first hero & clean display typography",
-      "Curated photography & wedding film showcase",
-      "Mobile-first navigation & direct booking inquiry flow",
+      "40 animated scenarios across 9 modules (Lane Discipline, Junctions, Hill/Ghat, Highways & more)",
+      "Synchronized top-down road map + driver front-view windshield with Right vs. Wrong Way mode",
+      "6-language support: English, Tamil, Hindi, Malayalam, Kannada, and Telugu",
+      "3-question scenario quizzes, Road Signs guide, Pre-Trip Checklist & Emergency Helplines",
+      "State-wise Citizen Road Report directory with official grievance portal links",
     ],
     architectureSummary:
-      "Designed from scratch in Figma and built with React, focusing on visual rhythm, fast loading galleries, and mobile responsiveness.",
+      "A client-side React + TypeScript platform powered by declarative scenario JSON specs, frame-interpolation utilities for synchronized 2D and front-view SVG playback, and a centralized 6-language i18n dictionary.",
     architectureNodes: [
       {
-        id: "brand",
-        label: "Figma Brand System",
-        layer: "Design",
-        detail:
-          "Established the warm dark palette, typography scale, and custom studio wordmark.",
-      },
-      {
         id: "ui",
-        label: "Responsive React UI",
+        label: "Scenario Player UI",
         layer: "User Screen",
         detail:
-          "Delivers fluid hero framing, curated gallery views, and direct studio inquiry routing across phones and desktops.",
+          "Plays interactive Right Way vs. Wrong Way timelines with play/pause scrubbing, turn-indicator callouts, and 3-question quizzes.",
+      },
+      {
+        id: "renderers",
+        label: "Top-Down & Front View",
+        layer: "SVG Animation Engine",
+        detail:
+          "Renders synchronized bird's-eye road lanes and perspective driver windshield views driven by shared frame-interpolation math.",
+      },
+      {
+        id: "data",
+        label: "40 Scenarios + 6-Lang i18n",
+        layer: "Data & Localization",
+        detail:
+          "Structured scenario definitions paired with localized guidance across English, Tamil, Hindi, Malayalam, Kannada, and Telugu.",
       },
     ],
     availabilityNote:
-      "Freelance brand website; design and implementation walkthrough available on request.",
+      "Live web application deployed on Vercel; explore it directly via the live site link or inspect the architecture breakdown.",
+    liveUrl: "https://roadsenseindia.vercel.app/",
   },
 ];
 
@@ -1092,7 +1101,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
           { title: "Acting Driver", anchor: "#project-acting-driver" },
           { title: "KnowledgeBase AI", anchor: "#project-knowledgebase-ai" },
-          { title: "Nigazh Photography", anchor: "#project-nigazh" },
+          { title: "Road Sense India", anchor: "#project-road-sense-india" },
         ],
       },
       {
@@ -1102,6 +1111,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
           { title: "KnowledgeBase AI", anchor: "#project-knowledgebase-ai" },
+          { title: "Road Sense India", anchor: "#project-road-sense-india" },
         ],
       },
       {
@@ -1118,7 +1128,10 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
         accent: true,
         useCase:
           "Keeps typography, spacing, and responsive mobile-to-desktop layouts consistent and quick to iterate.",
-        projects: [{ title: "Portfolio Design System", anchor: "#top" }],
+        projects: [
+          { title: "Road Sense India", anchor: "#project-road-sense-india" },
+          { title: "Portfolio Design System", anchor: "#top" },
+        ],
       },
       {
         name: "shadcn/ui",
@@ -1132,6 +1145,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
           "Lets products switch languages smoothly so patients and customers can read every step in their preferred language.",
         projects: [
           { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
+          { title: "Road Sense India", anchor: "#project-road-sense-india" },
         ],
       },
     ],
@@ -1226,7 +1240,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
         useCase:
           "Turns early ideas into visual layouts and clickable prototypes so clients can review screens before coding starts.",
         projects: [
-          { title: "Nigazh Photography", anchor: "#project-nigazh" },
+          { title: "Patient Intake & Prepayment", anchor: "#project-patient-intake" },
         ],
       },
     ],
